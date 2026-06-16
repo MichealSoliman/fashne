@@ -13,82 +13,340 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-    <style>
-        * { font-family: 'Cairo', sans-serif; }
-        body { background: #faf9f6; }
-        /* creative gradient accent */
-        .gradient-brand { background: linear-gradient(135deg, #d4a5f5 0%, #a77bdd 100%); }
-        .text-gradient { background: linear-gradient(135deg, #b37feb, #7c4ec7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-        .shadow-soft { box-shadow: 0 15px 40px -15px rgba(120, 60, 180, 0.25); }
-        .hover-glow:hover { box-shadow: 0 8px 30px rgba(160, 100, 220, 0.3); transition: 0.25s ease; }
-        .btn-glow { transition: all 0.2s; }
-        .btn-glow:hover { transform: scale(1.02); box-shadow: 0 10px 25px -8px #aa7be0; }
-        .card-hover { transition: 0.3s ease; }
-        .card-hover:hover { transform: translateY(-6px); }
-        .floating { animation: float 3s ease-in-out infinite; }
-        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
-        .hero-pattern { 
-            background-image: radial-gradient(circle at 20% 30%, rgba(200, 160, 255, 0.08) 0%, transparent 30%),
-                              radial-gradient(circle at 80% 70%, rgba(160, 100, 220, 0.08) 0%, transparent 40%);
-        }
-        .border-gradient { border-image: linear-gradient(to left, #b27ce0, #d9b3ff) 1; }
-    </style>
+   <style>
+    * { font-family: 'Cairo', sans-serif; }
+    body { background: #faf9f6; }
+
+    /* Blue & Orange Brand Colors */
+    .gradient-brand {
+        background: linear-gradient(135deg,  0%, #f97316 100%);
+    }
+
+    .text-gradient {
+        background: linear-gradient(135deg, #f97316);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .shadow-soft {
+        box-shadow: 0 15px 40px -15px rgba(14, 165, 233, 0.25);
+    }
+
+    .hover-glow:hover {
+        box-shadow: 0 8px 30px rgba(14, 165, 233, 0.35);
+        transition: 0.25s ease;
+    }
+
+    .btn-glow {
+        transition: all 0.2s;
+    }
+
+    .btn-glow:hover {
+        transform: scale(1.02);
+        box-shadow: 0 10px 25px -8px rgba(249, 115, 22, 0.5);
+    }
+
+    .card-hover {
+        transition: 0.3s ease;
+    }
+
+    .card-hover:hover {
+        transform: translateY(-6px);
+    }
+
+    .floating {
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+    }
+
+    .hero-pattern {
+        background-image:
+            radial-gradient(circle at 20% 30%, rgba(14, 165, 233, 0.08) 0%, transparent 30%),
+            radial-gradient(circle at 80% 70%, rgba(249, 115, 22, 0.08) 0%, transparent 40%);
+    }
+
+    .border-gradient {
+        border-image: linear-gradient(to left, #0ea5e9, #f97316) 1;
+    }
+</style>
 </head>
 <body>
 
-    <!-- ===== HEADER / NAV ===== -->
-    <header class="w-full bg-white/70 backdrop-blur-sm shadow-sm sticky top-0 z-50 border-b border-purple-100/40">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between flex-wrap">
-            <div class="flex items-center gap-2">
-                <span class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-l from-purple-700 to-violet-400">الفشني</span>
-                <span class="text-xs bg-purple-100 text-purple-800 px-3 py-1 rounded-full font-semibold tracking-wide">إبداع · تسويق</span>
+<!-- ===== HEADER / NAV - Enhanced with Logo and Mobile Menu ===== -->
+<header class="w-full bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-blue-100/40 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 md:h-20">
+            
+            <!-- Logo -->
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <a href="#" class="flex items-center gap-2 group">
+                    <!-- Logo Icon -->
+                    <div class="w-16 h-16 md:w-16 md:h-16 rounded-2xl  flex items-center justify-center  transition-all duration-300 group-hover:scale-105">
+                        <img src="./img/logo.png" alt="" class="">
+                    </div>
+                    <!-- Logo Text -->
+                    <!-- <div class="flex flex-col">
+                        <span class="text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-l from-blue-700 to-violet-400 leading-none">
+                            الفشني
+                        </span>
+                        <span class="text-[10px] md:text-xs text-gray-400 font-medium tracking-wider leading-none mt-0.5 hidden sm:block">
+                            إبداع · تسويق · رقمي
+                        </span>
+                    </div> -->
+                </a>
             </div>
-            <nav class="flex items-center gap-6 text-gray-700 font-medium">
-                <a href="#" class="hover:text-purple-600 transition">الرئيسية</a>
-                <a href="#services" class="hover:text-purple-600 transition">الخدمات</a>
-                <a href="#portfolio" class="hover:text-purple-600 transition">أعمالنا</a>
-                <a href="#contact" class="hover:text-purple-600 transition">تواصل</a>
-                <a href="#contact" class="bg-purple-600 text-white px-5 py-2 rounded-full shadow-md hover:bg-purple-700 transition btn-glow text-sm"><i class="fas fa-message ml-2"></i>احجز استشارة</a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-8 text-gray-700 font-medium">
+                <a href="#" class="relative text-gray-700 hover:text-blue-600 transition-colors duration-300 group">
+                    الرئيسية
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#services" class="relative text-gray-700 hover:text-blue-600 transition-colors duration-300 group">
+                    الخدمات
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#portfolio" class="relative text-gray-700 hover:text-blue-600 transition-colors duration-300 group">
+                    أعمالنا
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#about" class="relative text-gray-700 hover:text-blue-600 transition-colors duration-300 group">
+                    من نحن
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#contact" class="relative text-gray-700 hover:text-blue-600 transition-colors duration-300 group">
+                    تواصل
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                </a>
             </nav>
+
+            <!-- Desktop CTA Buttons -->
+            <div class="hidden lg:flex items-center gap-3">
+                <!-- Contact Button -->
+                <a href="tel:+966551234567" class="flex items-center gap-2 text-gray-600 hover:text-blue-600 transition-colors duration-300 text-sm font-medium px-3 py-2 rounded-full hover:bg-blue-50">
+                    <i class="fas fa-phone-alt text-blue-500"></i>
+                    <span class="hidden xl:inline">اتصل بنا</span>
+                </a>
+                <!-- Consultation Button -->
+                <a href="#contact" class="group bg-gradient-to-r from-blue-600 to-violet-600 text-white px-5 py-2.5 rounded-full shadow-md hover:shadow-xl transition-all duration-300 hover:scale-105 text-sm font-semibold flex items-center gap-2">
+                    <i class="fas fa-calendar-check group-hover:animate-pulse"></i>
+                    احجز استشارة
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-toggle" class="lg:hidden flex items-center justify-center w-10 h-10 rounded-xl hover:bg-blue-50 transition-colors duration-300 focus:outline-none">
+                <svg id="menu-icon" class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+                <svg id="close-icon" class="w-6 h-6 text-gray-700 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
         </div>
-    </header>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-white/95 backdrop-blur-md border-t border-blue-100/40 py-4 px-4 shadow-lg rounded-b-2xl">
+            <div class="flex flex-col space-y-3">
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-blue-50 transition-colors duration-300 text-gray-700 font-medium">
+                    <i class="fas fa-home text-blue-500 w-5"></i>
+                    الرئيسية
+                </a>
+                <a href="#services" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-blue-50 transition-colors duration-300 text-gray-700 font-medium">
+                    <i class="fas fa-crown text-blue-500 w-5"></i>
+                    الخدمات
+                </a>
+                <a href="#portfolio" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-blue-50 transition-colors duration-300 text-gray-700 font-medium">
+                    <i class="fas fa-briefcase text-blue-500 w-5"></i>
+                    أعمالنا
+                </a>
+                <a href="#about" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-blue-50 transition-colors duration-300 text-gray-700 font-medium">
+                    <i class="fas fa-info-circle text-blue-500 w-5"></i>
+                    من نحن
+                </a>
+                <a href="#contact" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-blue-50 transition-colors duration-300 text-gray-700 font-medium">
+                    <i class="fas fa-envelope text-blue-500 w-5"></i>
+                    تواصل
+                </a>
+                <div class="border-t border-blue-100/60 pt-3 mt-1">
+                    <a href="tel:+966551234567" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-50 text-blue-700 font-medium transition-colors duration-300">
+                        <i class="fas fa-phone-alt text-blue-500"></i>
+                        <span>اتصل بنا: +966 55 123 4567</span>
+                    </a>
+                    <a href="#contact" class="flex items-center justify-center gap-2 mt-2 px-4 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 text-white font-semibold shadow-md hover:shadow-lg transition-all duration-300">
+                        <i class="fas fa-calendar-check"></i>
+                        احجز استشارة مجانية
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile Menu Toggle Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+
+        menuToggle.addEventListener('click', function() {
+            // Toggle mobile menu visibility
+            mobileMenu.classList.toggle('hidden');
+            
+            // Toggle icons
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+            
+            // Toggle menu button background
+            menuToggle.classList.toggle('bg-blue-50');
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+                menuToggle.classList.remove('bg-blue-50');
+            });
+        });
+
+        // Handle window resize - close mobile menu on desktop
+        window.addEventListener('resize', function() {
+            if (window.innerWidth >= 1024) {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+                menuToggle.classList.remove('bg-blue-50');
+            }
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const header = document.querySelector('header');
+            if (!header.contains(event.target) && !mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+                menuToggle.classList.remove('bg-blue-50');
+            }
+        });
+    });
+</script>
+
+<!-- Additional CSS for nav enhancements -->
+<style>
+    /* Smooth backdrop transitions */
+    header {
+        transition: all 0.3s ease;
+    }
+    
+    /* Mobile menu animation */
+    #mobile-menu {
+        animation: slideDown 0.3s ease-out;
+        transform-origin: top center;
+    }
+    
+    @keyframes slideDown {
+        0% {
+            opacity: 0;
+            transform: translateY(-10px) scale(0.95);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+    
+    /* Active nav link style */
+    .nav-link-active {
+        color: #7c3aed;
+        font-weight: 600;
+    }
+    
+    .nav-link-active::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: #7c3aed;
+        border-radius: 2px;
+    }
+    
+    /* Scroll shadow effect */
+    header.scrolled {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        background: rgba(255, 255, 255, 0.95);
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+        .logo-text-sm {
+            display: none;
+        }
+    }
+</style>
+
+<!-- Scroll shadow effect script -->
+<script>
+    // Add shadow on scroll
+    window.addEventListener('scroll', function() {
+        const header = document.querySelector('header');
+        if (window.scrollY > 20) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+</script>
 
 <!-- ===== HERO - Enhanced with LottieFiles ===== -->
 <section class="hero-pattern relative overflow-hidden pt-16 pb-20 px-4 min-h-[90vh] flex items-center">
     <!-- Animated Background Elements -->
-    <div class="absolute top-20 right-20 w-64 h-64 bg-purple-200/20 rounded-full blur-3xl animate-pulse-slow"></div>
+    <div class="absolute top-20 right-20 w-64 h-64 bg-blue-200/20 rounded-full blur-3xl animate-pulse-slow"></div>
     <div class="absolute bottom-20 left-20 w-80 h-80 bg-violet-200/20 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-100/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-100/10 rounded-full blur-3xl"></div>
     
     <!-- Floating Decorative Shapes -->
-    <div class="absolute top-32 right-10 w-12 h-12 border-2 border-purple-200/40 rounded-full animate-float-slow hidden lg:block"></div>
+    <div class="absolute top-32 right-10 w-12 h-12 border-2 border-blue-200/40 rounded-full animate-float-slow hidden lg:block"></div>
     <div class="absolute bottom-32 left-10 w-8 h-8 border-2 border-violet-200/40 rounded-full animate-float-slow hidden lg:block" style="animation-delay: 3s;"></div>
-    <div class="absolute top-1/4 right-1/4 w-6 h-6 bg-purple-300/20 rounded-lg rotate-45 animate-spin-slow hidden lg:block"></div>
+    <div class="absolute top-1/4 right-1/4 w-6 h-6 bg-blue-300/20 rounded-lg rotate-45 animate-spin-slow hidden lg:block"></div>
     <div class="absolute bottom-1/4 left-1/4 w-6 h-6 bg-violet-300/20 rounded-lg rotate-45 animate-spin-slow hidden lg:block" style="animation-delay: 2s;"></div>
 
     <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16 relative z-10">
         <!-- Content - Left -->
         <div class="lg:w-1/2 text-center lg:text-right">
-            <div class="inline-block bg-purple-100/80 backdrop-blur-sm text-purple-800 px-6 py-2 rounded-full text-sm font-semibold mb-6 shadow-sm border border-purple-200/50 animate-float-slow">
+            <div class="inline-block bg-blue-100/80 backdrop-blur-sm text-blue-800 px-6 py-2 rounded-full text-sm font-semibold mb-6 shadow-sm border border-blue-200/50 animate-float-slow">
                 <i class="fas fa-bullhorn ml-2"></i>وكالة دعايا و تسويق رقمي
             </div>
             
             <h1 class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black leading-tight">
                 <span class="text-gray-800">إبداع لا حدود له</span><br>
-                <span class="text-gradient bg-gradient-to-l from-purple-700 via-violet-500 to-purple-400">مع الفشني</span>
+                <span class="text-red-600">مع الفشني</span>
             </h1>
             
             <p class="text-gray-600 text-lg md:text-xl mt-6 max-w-lg leading-relaxed mx-auto lg:mx-0">
                 نصمم حملات دعائية تفاعلية، ونسوق لعلامتك التجارية بأحدث تقنيات التسويق الإلكتروني. 
-                <span class="text-purple-600 font-semibold">نصنع لك حضورًا رقميًا استثنائيًا.</span>
+                <span class="text-blue-600 font-semibold">نصنع لك حضورًا رقميًا استثنائيًا.</span>
             </p>
             
             <div class="flex flex-wrap gap-4 mt-8 justify-center lg:justify-start">
-                <a href="#services" class="group bg-gradient-to-r from-purple-600 to-violet-600 text-white px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 font-bold flex items-center gap-2">
+                <a href="#services" class="group bg-gradient-to-r from-blue-600 to-violet-600 text-white px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 font-bold flex items-center gap-2">
                     <i class="fas fa-rocket group-hover:animate-bounce"></i>
                     استكشف خدماتنا
                 </a>
-                <a href="#portfolio" class="bg-white/80 backdrop-blur-sm text-purple-700 border-2 border-purple-300 px-8 py-4 rounded-full hover:bg-purple-50 hover:border-purple-400 transition-all hover:scale-105 flex items-center gap-2 font-semibold shadow-sm">
+                <a href="#portfolio" class="bg-white/80 backdrop-blur-sm text-blue-700 border-2 border-blue-300 px-8 py-4 rounded-full hover:bg-blue-50 hover:border-blue-400 transition-all hover:scale-105 flex items-center gap-2 font-semibold shadow-sm">
                     <i class="fas fa-play-circle"></i>
                     شاهد أعمالنا
                 </a>
@@ -96,16 +354,16 @@
             
             <div class="flex items-center gap-8 mt-10 justify-center lg:justify-start">
                 <div class="flex items-center gap-2 text-sm text-gray-500 bg-white/60 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm">
-                    <i class="fas fa-check-circle text-purple-500"></i> 
-                    <span class="font-bold text-purple-600">100+</span> عميل راضٍ
+                    <i class="fas fa-check-circle text-blue-500"></i> 
+                    <span class="font-bold text-blue-600">100+</span> عميل راضٍ
                 </div>
                 <div class="flex items-center gap-2 text-sm text-gray-500 bg-white/60 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm">
-                    <i class="fas fa-check-circle text-purple-500"></i> 
-                    <span class="font-bold text-purple-600">250+</span> حملة ناجحة
+                    <i class="fas fa-check-circle text-blue-500"></i> 
+                    <span class="font-bold text-blue-600">250+</span> حملة ناجحة
                 </div>
                 <div class="flex items-center gap-2 text-sm text-gray-500 bg-white/60 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm hidden md:flex">
                     <i class="fas fa-star text-yellow-500"></i> 
-                    <span class="font-bold text-purple-600">4.9</span> تقييم
+                    <span class="font-bold text-blue-600">4.9</span> تقييم
                 </div>
             </div>
         </div>
@@ -125,32 +383,32 @@
                 </lottie-player>
 
                 <!-- Decorative Rings -->
-                <div class="absolute inset-0 rounded-full border-2 border-purple-200/30 animate-spin-slow" style="width: 110%; height: 110%; top: -5%; left: -5%;"></div>
+                <div class="absolute inset-0 rounded-full border-2 border-blue-200/30 animate-spin-slow" style="width: 110%; height: 110%; top: -5%; left: -5%;"></div>
                 <div class="absolute inset-0 rounded-full border-2 border-violet-200/20 animate-spin-slow" style="width: 120%; height: 120%; top: -10%; left: -10%; animation-delay: 1.5s;"></div>
-                <div class="absolute inset-0 rounded-full border border-purple-300/20 animate-spin-slow" style="width: 130%; height: 130%; top: -15%; left: -15%; animation-delay: 3s;"></div>
+                <div class="absolute inset-0 rounded-full border border-blue-300/20 animate-spin-slow" style="width: 130%; height: 130%; top: -15%; left: -15%; animation-delay: 3s;"></div>
 
                 <!-- Floating Particles -->
-                <div class="absolute -top-6 -right-6 w-14 h-14 bg-gradient-to-br from-purple-400 to-violet-500 rounded-full shadow-lg flex items-center justify-center animate-float-slow">
+                <div class="absolute -top-6 -right-6 w-14 h-14 bg-gradient-to-br from-blue-400 to-violet-500 rounded-full shadow-lg flex items-center justify-center animate-float-slow">
                     <i class="fas fa-bolt text-white text-2xl"></i>
                 </div>
-                <div class="absolute -bottom-6 -left-6 w-14 h-14 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full shadow-lg flex items-center justify-center animate-float-slow" style="animation-delay: 2s;">
+                <div class="absolute -bottom-6 -left-6 w-14 h-14 bg-gradient-to-br from-pink-400 to-blue-500 rounded-full shadow-lg flex items-center justify-center animate-float-slow" style="animation-delay: 2s;">
                     <i class="fas fa-chart-line text-white text-2xl"></i>
                 </div>
-                <div class="absolute top-1/2 -right-8 w-10 h-10 bg-gradient-to-br from-indigo-400 to-purple-500 rounded-full shadow-lg flex items-center justify-center animate-float-slow" style="animation-delay: 3.5s;">
+                <div class="absolute top-1/2 -right-8 w-10 h-10 bg-gradient-to-br from-indigo-400 to-blue-500 rounded-full shadow-lg flex items-center justify-center animate-float-slow" style="animation-delay: 3.5s;">
                     <i class="fas fa-rocket text-white text-sm"></i>
                 </div>
-                <div class="absolute bottom-1/3 -left-8 w-10 h-10 bg-gradient-to-br from-fuchsia-400 to-purple-500 rounded-full shadow-lg flex items-center justify-center animate-float-slow" style="animation-delay: 1.5s;">
+                <div class="absolute bottom-1/3 -left-8 w-10 h-10 bg-gradient-to-br from-fuchsia-400 to-blue-500 rounded-full shadow-lg flex items-center justify-center animate-float-slow" style="animation-delay: 1.5s;">
                     <i class="fas fa-star text-white text-sm"></i>
                 </div>
 
                 <!-- Glow Effect -->
-                <div class="absolute inset-0 rounded-full bg-gradient-to-br from-purple-400/10 to-violet-500/10 blur-2xl animate-pulse-slow"></div>
+                <div class="absolute inset-0 rounded-full bg-gradient-to-br from-blue-400/10 to-violet-500/10 blur-2xl animate-pulse-slow"></div>
             </div>
 
             <!-- Badge Bottom Left -->
-            <div class="absolute bottom-0 left-0 bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-4 border border-purple-100 animate-float-slow" style="animation-delay: 1s;">
+            <div class="absolute bottom-0 left-0 bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-4 border border-blue-100 animate-float-slow" style="animation-delay: 1s;">
                 <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-violet-500 flex items-center justify-center">
                         <i class="fas fa-medal text-white text-xl"></i>
                     </div>
                     <div>
@@ -161,7 +419,7 @@
             </div>
 
             <!-- Badge Top Right -->
-            <div class="absolute top-0 right-0 bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-4 border border-purple-100 animate-float-slow" style="animation-delay: 2.5s;">
+            <div class="absolute top-0 right-0 bg-white/90 backdrop-blur-sm rounded-2xl shadow-lg p-4 border border-blue-100 animate-float-slow" style="animation-delay: 2.5s;">
                 <div class="flex items-center gap-3">
                     <div class="w-12 h-12 rounded-full bg-gradient-to-br from-yellow-400 to-orange-400 flex items-center justify-center">
                         <i class="fas fa-trophy text-white text-xl"></i>
@@ -215,7 +473,7 @@
 
 /* Gradient text enhancement */
 .text-gradient {
-    background: linear-gradient(135deg, #7c3aed, #8b5cf6, #a78bfa);
+    background: linear-gradient(135deg, #e62f28, #e62f28, #e62f28);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -223,22 +481,22 @@
 </style>
 
     <!-- ===== ABOUT US - Enhanced Creative Section ===== -->
-<section id="about" class="py-24 px-6 relative overflow-hidden bg-gradient-to-b from-white via-purple-50/30 to-white">
+<section id="about" class="py-24 px-6 relative overflow-hidden bg-gradient-to-b from-white via-blue-50/30 to-white">
     <!-- Decorative background elements -->
-    <div class="absolute top-0 right-0 w-96 h-96 bg-purple-200/20 rounded-full blur-3xl"></div>
+    <div class="absolute top-0 right-0 w-96 h-96 bg-blue-200/20 rounded-full blur-3xl"></div>
     <div class="absolute bottom-0 left-0 w-96 h-96 bg-violet-200/20 rounded-full blur-3xl"></div>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-100/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-100/10 rounded-full blur-3xl"></div>
     
     <!-- Floating decorative shapes -->
-    <div class="absolute top-20 right-20 w-16 h-16 border-4 border-purple-200/30 rounded-full animate-float-slow"></div>
+    <div class="absolute top-20 right-20 w-16 h-16 border-4 border-blue-200/30 rounded-full animate-float-slow"></div>
     <div class="absolute bottom-20 left-20 w-12 h-12 border-4 border-violet-200/30 rounded-full animate-float-slow" style="animation-delay: 2s;"></div>
-    <div class="absolute top-1/3 left-10 w-8 h-8 bg-purple-300/20 rounded-lg rotate-45 animate-spin-slow"></div>
+    <div class="absolute top-1/3 left-10 w-8 h-8 bg-blue-300/20 rounded-lg rotate-45 animate-spin-slow"></div>
     <div class="absolute bottom-1/3 right-10 w-8 h-8 bg-violet-300/20 rounded-lg rotate-45 animate-spin-slow" style="animation-delay: 3s;"></div>
 
     <div class="max-w-7xl mx-auto relative z-10">
         <!-- Section Header -->
         <div class="text-center mb-16">
-            <span class="text-purple-600 font-semibold bg-purple-100/80 backdrop-blur-sm px-5 py-2 rounded-full text-sm inline-flex items-center gap-2 shadow-sm">
+            <span class="text-blue-600 font-semibold bg-blue-100/80 backdrop-blur-sm px-5 py-2 rounded-full text-sm inline-flex items-center gap-2 shadow-sm">
                 <i class="fas fa-info-circle"></i>من نحن
             </span>
             <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mt-5">
@@ -264,12 +522,12 @@
                     </lottie-player>
                     
                     <!-- Decorative ring around animation -->
-                    <div class="absolute inset-0 rounded-full border-2 border-purple-200/30 animate-spin-slow" style="width: 110%; height: 110%; top: -5%; left: -5%;"></div>
+                    <div class="absolute inset-0 rounded-full border-2 border-blue-200/30 animate-spin-slow" style="width: 110%; height: 110%; top: -5%; left: -5%;"></div>
                     <div class="absolute inset-0 rounded-full border-2 border-violet-200/20 animate-spin-slow" style="width: 120%; height: 120%; top: -10%; left: -10%; animation-delay: 1.5s;"></div>
                     
                     <!-- Floating dots -->
-                    <div class="absolute -top-4 -right-4 w-12 h-12 bg-gradient-to-br from-purple-400 to-violet-500 rounded-full opacity-30 animate-float-slow"></div>
-                    <div class="absolute -bottom-4 -left-4 w-16 h-16 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full opacity-20 animate-float-slow" style="animation-delay: 1s;"></div>
+                    <div class="absolute -top-4 -right-4 w-12 h-12 bg-gradient-to-br from-blue-400 to-violet-500 rounded-full opacity-30 animate-float-slow"></div>
+                    <div class="absolute -bottom-4 -left-4 w-16 h-16 bg-gradient-to-br from-pink-400 to-blue-500 rounded-full opacity-20 animate-float-slow" style="animation-delay: 1s;"></div>
                 </div>
             </div>
 
@@ -280,22 +538,22 @@
                         أكثر من مجرد <span class="text-gradient">وكالة تسويق</span>
                     </h3>
                     <p class="text-gray-600 leading-relaxed text-lg">
-                        في <span class="font-bold text-purple-600">الفشني</span>، نؤمن بأن الإبداع هو المحرك الحقيقي للنجاح. نحن ندمج بين الفن التسويقي والتحليلات الذكية لنقدم لعملائنا حلولاً مبتكرة تحقق نتائج ملموسة.
+                        في <span class="font-bold text-blue-600">الفشني</span>، نؤمن بأن الإبداع هو المحرك الحقيقي للنجاح. نحن ندمج بين الفن التسويقي والتحليلات الذكية لنقدم لعملائنا حلولاً مبتكرة تحقق نتائج ملموسة.
                     </p>
                 </div>
 
                 <!-- Stats -->
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
-                    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition border border-purple-100/50">
-                        <div class="text-3xl font-black text-purple-600">+250</div>
+                    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition border border-blue-100/50">
+                        <div class="text-3xl font-black text-blue-600">+250</div>
                         <div class="text-sm text-gray-500 font-medium">حملة ناجحة</div>
                     </div>
-                    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition border border-purple-100/50">
-                        <div class="text-3xl font-black text-purple-600">+120</div>
+                    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition border border-blue-100/50">
+                        <div class="text-3xl font-black text-blue-600">+120</div>
                         <div class="text-sm text-gray-500 font-medium">عميل سعيد</div>
                     </div>
-                    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition border border-purple-100/50">
-                        <div class="text-3xl font-black text-purple-600">+15</div>
+                    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition border border-blue-100/50">
+                        <div class="text-3xl font-black text-blue-600">+15</div>
                         <div class="text-sm text-gray-500 font-medium">جائزة تسويقية</div>
                     </div>
                 </div>
@@ -303,8 +561,8 @@
                 <!-- Features -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="flex items-start gap-3">
-                        <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-lightbulb text-purple-600"></i>
+                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-lightbulb text-blue-600"></i>
                         </div>
                         <div>
                             <h5 class="font-bold text-gray-800">إبداع بلا حدود</h5>
@@ -312,8 +570,8 @@
                         </div>
                     </div>
                     <div class="flex items-start gap-3">
-                        <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-chart-line text-purple-600"></i>
+                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-chart-line text-blue-600"></i>
                         </div>
                         <div>
                             <h5 class="font-bold text-gray-800">نتائج ملموسة</h5>
@@ -321,8 +579,8 @@
                         </div>
                     </div>
                     <div class="flex items-start gap-3">
-                        <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-users text-purple-600"></i>
+                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-users text-blue-600"></i>
                         </div>
                         <div>
                             <h5 class="font-bold text-gray-800">فريق خبير</h5>
@@ -330,8 +588,8 @@
                         </div>
                     </div>
                     <div class="flex items-start gap-3">
-                        <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0">
-                            <i class="fas fa-rocket text-purple-600"></i>
+                        <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-rocket text-blue-600"></i>
                         </div>
                         <div>
                             <h5 class="font-bold text-gray-800">تكنولوجيا حديثة</h5>
@@ -342,7 +600,7 @@
 
                 <!-- CTA Button -->
                 <div class="pt-4">
-                    <a href="#contact" class="inline-flex items-center gap-3 bg-gradient-to-r from-purple-600 to-violet-600 text-white px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 font-bold text-lg">
+                    <a href="#contact" class="inline-flex items-center gap-3 bg-gradient-to-r from-blue-600 to-violet-600 text-white px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 font-bold text-lg">
                         <i class="fas fa-handshake"></i>
                         تعاون معنا اليوم
                         <i class="fas fa-arrow-left group-hover:translate-x-1 transition"></i>
@@ -374,15 +632,15 @@
 }
 </style>
 <!-- ===== SERVICES - Alternating Layout with Scroll Animations ===== -->
-<section id="services" class="py-24 px-6 relative overflow-hidden bg-gradient-to-b from-white via-purple-50/20 to-white">
+<section id="services" class="py-24 px-6 relative overflow-hidden bg-gradient-to-b from-white via-blue-50/20 to-white">
     <!-- Decorative background elements -->
-    <div class="absolute top-0 right-0 w-96 h-96 bg-purple-200/20 rounded-full blur-3xl"></div>
+    <div class="absolute top-0 right-0 w-96 h-96 bg-blue-200/20 rounded-full blur-3xl"></div>
     <div class="absolute bottom-0 left-0 w-96 h-96 bg-violet-200/20 rounded-full blur-3xl"></div>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-purple-100/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-100/10 rounded-full blur-3xl"></div>
 
     <!-- Section Header -->
     <div class="text-center mb-20 relative z-10">
-        <span class="text-purple-600 font-semibold bg-purple-100/80 backdrop-blur-sm px-5 py-2 rounded-full text-sm inline-flex items-center gap-2 shadow-sm">
+        <span class="text-blue-600 font-semibold bg-blue-100/80 backdrop-blur-sm px-5 py-2 rounded-full text-sm inline-flex items-center gap-2 shadow-sm">
             <i class="fas fa-crown"></i>خدماتنا الإبداعية
         </span>
         <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mt-5">
@@ -397,15 +655,15 @@
     <div class="max-w-7xl mx-auto relative z-10 space-y-20">
         
         <!-- Service 1: التسويق الرقمي - Image Right -->
-        <div class="service-card group bg-white rounded-4xl overflow-hidden shadow-soft transition-all duration-700 border border-purple-100/50 opacity-0 translate-y-16 scale-95" data-animation="slide-right">
+        <div class="service-card group bg-white rounded-4xl overflow-hidden shadow-soft transition-all duration-700 border border-blue-100/50 opacity-0 translate-y-16 scale-95" data-animation="slide-right">
             <div class="flex flex-col lg:flex-row items-stretch">
                 <!-- Content - Left -->
                 <div class="lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center order-2 lg:order-1">
                     <div class="flex items-center gap-3 mb-4">
-                        <span class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 text-xl flex-shrink-0">
+                        <span class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-xl flex-shrink-0">
                             <i class="fas fa-chart-line"></i>
                         </span>
-                        <span class="text-sm font-semibold text-purple-600 bg-purple-100/60 px-3 py-1 rounded-full">الخدمة الأولى</span>
+                        <span class="text-sm font-semibold text-blue-600 bg-blue-100/60 px-3 py-1 rounded-full">الخدمة الأولى</span>
                     </div>
                     <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">التسويق الرقمي</h3>
                     <p class="text-gray-600 text-lg leading-relaxed mb-6">
@@ -414,19 +672,19 @@
                     </p>
                     <ul class="space-y-3 mb-6">
                         <li class="flex items-center gap-3 text-gray-600">
-                            <i class="fas fa-check-circle text-purple-500 text-lg"></i>
+                            <i class="fas fa-check-circle text-blue-500 text-lg"></i>
                             <span>إعلانات مدفوعة على جميع المنصات</span>
                         </li>
                         <li class="flex items-center gap-3 text-gray-600">
-                            <i class="fas fa-check-circle text-purple-500 text-lg"></i>
+                            <i class="fas fa-check-circle text-blue-500 text-lg"></i>
                             <span>تحليل البيانات وتتبع الأداء</span>
                         </li>
                         <li class="flex items-center gap-3 text-gray-600">
-                            <i class="fas fa-check-circle text-purple-500 text-lg"></i>
+                            <i class="fas fa-check-circle text-blue-500 text-lg"></i>
                             <span>استراتيجيات تسويق مخصصة حسب هدفك</span>
                         </li>
                     </ul>
-                    <a href="#" class="inline-flex items-center gap-2 text-purple-600 font-semibold hover:text-purple-800 transition-colors text-lg group-hover:gap-3 transition-all">
+                    <a href="#" class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:text-blue-800 transition-colors text-lg group-hover:gap-3 transition-all">
                         اكتشف المزيد <i class="fas fa-arrow-left"></i>
                     </a>
                 </div>
@@ -445,7 +703,7 @@
         </div>
 
         <!-- Service 2: إدارة السوشيال ميديا - Image Left -->
-        <div class="service-card group bg-white rounded-4xl overflow-hidden shadow-soft transition-all duration-700 border border-purple-100/50 opacity-0 translate-x-16 scale-95" data-animation="slide-left">
+        <div class="service-card group bg-white rounded-4xl overflow-hidden shadow-soft transition-all duration-700 border border-blue-100/50 opacity-0 translate-x-16 scale-95" data-animation="slide-left">
             <div class="flex flex-col lg:flex-row items-stretch">
                 <!-- Image - Left -->
                 <div class="lg:w-1/2 flex items-center justify-center p-8 lg:p-12 min-h-[300px] lg:min-h-[450px]">
@@ -485,7 +743,7 @@
                             <span>تحليل المنافسين وزيادة المتابعين</span>
                         </li>
                     </ul>
-                    <a href="#" class="inline-flex items-center gap-2 text-purple-600 font-semibold hover:text-purple-800 transition-colors text-lg group-hover:gap-3 transition-all">
+                    <a href="#" class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:text-blue-800 transition-colors text-lg group-hover:gap-3 transition-all">
                         اكتشف المزيد <i class="fas fa-arrow-left"></i>
                     </a>
                 </div>
@@ -493,7 +751,7 @@
         </div>
 
         <!-- Service 3: تصميم الهوية البصرية - Image Right -->
-        <div class="service-card group bg-white rounded-4xl overflow-hidden shadow-soft transition-all duration-700 border border-purple-100/50 opacity-0 translate-y-16 scale-95" data-animation="zoom-in">
+        <div class="service-card group bg-white rounded-4xl overflow-hidden shadow-soft transition-all duration-700 border border-blue-100/50 opacity-0 translate-y-16 scale-95" data-animation="zoom-in">
             <div class="flex flex-col lg:flex-row items-stretch">
                 <!-- Content - Left -->
                 <div class="lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center order-2 lg:order-1">
@@ -522,7 +780,7 @@
                             <span>تصاميم لجميع المواد التسويقية</span>
                         </li>
                     </ul>
-                    <a href="#" class="inline-flex items-center gap-2 text-purple-600 font-semibold hover:text-purple-800 transition-colors text-lg group-hover:gap-3 transition-all">
+                    <a href="#" class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:text-blue-800 transition-colors text-lg group-hover:gap-3 transition-all">
                         اكتشف المزيد <i class="fas fa-arrow-left"></i>
                     </a>
                 </div>
@@ -581,7 +839,7 @@
                             <span>تحليل الأداء وتحسين النتائج</span>
                         </li>
                     </ul>
-                    <a href="#" class="inline-flex items-center gap-2 text-purple-600 font-semibold hover:text-purple-800 transition-colors text-lg group-hover:gap-3 transition-all">
+                    <a href="#" class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:text-blue-800 transition-colors text-lg group-hover:gap-3 transition-all">
                         اكتشف المزيد <i class="fas fa-arrow-left"></i>
                     </a>
                 </div>
@@ -589,7 +847,7 @@
         </div>
 
         <!-- Service 5: تحسين محركات البحث SEO - Image Right -->
-        <div class="service-card group bg-white rounded-4xl overflow-hidden shadow-soft transition-all duration-700 border border-purple-100/50 opacity-0 translate-y-16 scale-95" data-animation="flip-up">
+        <div class="service-card group bg-white rounded-4xl overflow-hidden shadow-soft transition-all duration-700 border border-blue-100/50 opacity-0 translate-y-16 scale-95" data-animation="flip-up">
             <div class="flex flex-col lg:flex-row items-stretch">
                 <!-- Content - Left -->
                 <div class="lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center order-2 lg:order-1">
@@ -618,7 +876,7 @@
                             <span>تحليل المنافسين واستراتيجيات متقدمة</span>
                         </li>
                     </ul>
-                    <a href="#" class="inline-flex items-center gap-2 text-purple-600 font-semibold hover:text-purple-800 transition-colors text-lg group-hover:gap-3 transition-all">
+                    <a href="#" class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:text-blue-800 transition-colors text-lg group-hover:gap-3 transition-all">
                         اكتشف المزيد <i class="fas fa-arrow-left"></i>
                     </a>
                 </div>
@@ -637,7 +895,7 @@
         </div>
 
         <!-- Service 6: صناعة المحتوى - Image Left -->
-        <div class="service-card group bg-white rounded-4xl overflow-hidden shadow-soft transition-all duration-700 border border-purple-100/50 opacity-0 translate-x-16 scale-95" data-animation="slide-left">
+        <div class="service-card group bg-white rounded-4xl overflow-hidden shadow-soft transition-all duration-700 border border-blue-100/50 opacity-0 translate-x-16 scale-95" data-animation="slide-left">
             <div class="flex flex-col lg:flex-row items-stretch">
                 <!-- Image - Left -->
                 <div class="lg:w-1/2 flex items-center justify-center p-8 lg:p-12 min-h-[300px] lg:min-h-[300px]">
@@ -677,7 +935,7 @@
                             <span>استراتيجية محتوى متكاملة</span>
                         </li>
                     </ul>
-                    <a href="#" class="inline-flex items-center gap-2 text-purple-600 font-semibold hover:text-purple-800 transition-colors text-lg group-hover:gap-3 transition-all">
+                    <a href="#" class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:text-blue-800 transition-colors text-lg group-hover:gap-3 transition-all">
                         اكتشف المزيد <i class="fas fa-arrow-left"></i>
                     </a>
                 </div>
@@ -714,7 +972,7 @@
                             <span>تحسين تجربة المستخدم</span>
                         </li>
                     </ul>
-                    <a href="#" class="inline-flex items-center gap-2 text-purple-600 font-semibold hover:text-purple-800 transition-colors text-lg group-hover:gap-3 transition-all">
+                    <a href="#" class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:text-blue-800 transition-colors text-lg group-hover:gap-3 transition-all">
                         اكتشف المزيد <i class="fas fa-arrow-left"></i>
                     </a>
                 </div>
@@ -773,7 +1031,7 @@
                             <span>تبسيط الأفكار بصرياً</span>
                         </li>
                     </ul>
-                    <a href="#" class="inline-flex items-center gap-2 text-purple-600 font-semibold hover:text-purple-800 transition-colors text-lg group-hover:gap-3 transition-all">
+                    <a href="#" class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:text-blue-800 transition-colors text-lg group-hover:gap-3 transition-all">
                         اكتشف المزيد <i class="fas fa-arrow-left"></i>
                     </a>
                 </div>
@@ -784,9 +1042,9 @@
 
     <!-- Bottom CTA -->
     <div class="relative mt-20 text-center">
-        <div class="inline-flex items-center gap-3 bg-white/80 backdrop-blur-sm px-8 py-4 rounded-full shadow-lg border border-purple-100">
+        <div class="inline-flex items-center gap-3 bg-white/80 backdrop-blur-sm px-8 py-4 rounded-full shadow-lg border border-blue-100">
             <span class="text-gray-700 font-medium">هل تبحث عن خدمة معينة؟</span>
-            <a href="#contact" class="bg-gradient-to-r from-purple-600 to-violet-600 text-white px-6 py-2 rounded-full text-sm font-semibold hover:shadow-lg transition-all hover:scale-105">
+            <a href="#contact" class="bg-gradient-to-r from-blue-600 to-violet-600 text-white px-6 py-2 rounded-full text-sm font-semibold hover:shadow-lg transition-all hover:scale-105">
                 <i class="fas fa-comment ml-2"></i>تحدث مع خبرائنا
             </a>
         </div>
@@ -900,21 +1158,21 @@
 </style>
 
 <!-- ===== WHY CHOOSE AL-FASHNI - Creative Section ===== -->
-<section id="why-us" class="py-24 px-6 relative overflow-hidden bg-gradient-to-b from-white via-purple-50/30 to-white">
+<section id="why-us" class="py-24 px-6 relative overflow-hidden bg-gradient-to-b from-white via-blue-50/30 to-white">
     <!-- Decorative Background Elements -->
-    <div class="absolute top-0 right-0 w-96 h-96 bg-purple-200/20 rounded-full blur-3xl"></div>
+    <div class="absolute top-0 right-0 w-96 h-96 bg-blue-200/20 rounded-full blur-3xl"></div>
     <div class="absolute bottom-0 left-0 w-96 h-96 bg-violet-200/20 rounded-full blur-3xl"></div>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-purple-100/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-blue-100/10 rounded-full blur-3xl"></div>
     
     <!-- Floating Decorative Shapes -->
-    <div class="absolute top-20 right-20 w-16 h-16 border-4 border-purple-200/30 rounded-full animate-float-slow hidden lg:block"></div>
+    <div class="absolute top-20 right-20 w-16 h-16 border-4 border-blue-200/30 rounded-full animate-float-slow hidden lg:block"></div>
     <div class="absolute bottom-20 left-20 w-12 h-12 border-4 border-violet-200/30 rounded-full animate-float-slow hidden lg:block" style="animation-delay: 2s;"></div>
-    <div class="absolute top-1/3 left-10 w-10 h-10 bg-purple-300/20 rounded-lg rotate-45 animate-spin-slow hidden lg:block"></div>
+    <div class="absolute top-1/3 left-10 w-10 h-10 bg-blue-300/20 rounded-lg rotate-45 animate-spin-slow hidden lg:block"></div>
     <div class="absolute bottom-1/3 right-10 w-10 h-10 bg-violet-300/20 rounded-lg rotate-45 animate-spin-slow hidden lg:block" style="animation-delay: 3s;"></div>
 
     <!-- Section Header -->
     <div class="text-center mb-16 relative z-10">
-        <span class="text-purple-600 font-semibold bg-purple-100/80 backdrop-blur-sm px-5 py-2 rounded-full text-sm inline-flex items-center gap-2 shadow-sm animate-float-slow">
+        <span class="text-blue-600 font-semibold bg-blue-100/80 backdrop-blur-sm px-5 py-2 rounded-full text-sm inline-flex items-center gap-2 shadow-sm animate-float-slow">
             <i class="fas fa-question-circle"></i>لماذا تختار الفشني؟
         </span>
         <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mt-5">
@@ -931,15 +1189,15 @@
         <div class="grid lg:grid-cols-3 gap-8">
             
             <!-- Reason 1: الإبداع والتميز -->
-            <div class="group bg-white rounded-3xl p-8 shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-purple-100/50 hover:border-purple-300/70 relative overflow-hidden">
+            <div class="group bg-white rounded-3xl p-8 shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-blue-100/50 hover:border-blue-300/70 relative overflow-hidden">
                 <!-- Animated Background -->
-                <div class="absolute -top-20 -right-20 w-40 h-40 bg-purple-200/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+                <div class="absolute -top-20 -right-20 w-40 h-40 bg-blue-200/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
                 
                 <div class="relative z-10">
                     <!-- Icon with Animation -->
                     <div class="relative w-20 h-20 mb-6">
-                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-purple-400 to-violet-500 animate-pulse-slow"></div>
-                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-purple-500 to-violet-600 flex items-center justify-center shadow-lg shadow-purple-300/50 group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-blue-400 to-violet-500 animate-pulse-slow"></div>
+                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center shadow-lg shadow-blue-300/50 group-hover:scale-110 transition-transform duration-500">
                             <i class="fas fa-lightbulb text-white text-3xl"></i>
                         </div>
                         <div class="absolute -top-2 -right-2 w-6 h-6 bg-yellow-400 rounded-full animate-ping opacity-75"></div>
@@ -952,20 +1210,20 @@
                     
                     <!-- Feature Tags -->
                     <div class="flex flex-wrap gap-2 mt-4">
-                        <span class="text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full">تصاميم فريدة</span>
-                        <span class="text-xs bg-purple-100 text-purple-700 px-3 py-1 rounded-full">أفكار مبتكرة</span>
+                        <span class="text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full">تصاميم فريدة</span>
+                        <span class="text-xs bg-blue-100 text-blue-700 px-3 py-1 rounded-full">أفكار مبتكرة</span>
                     </div>
                 </div>
             </div>
 
             <!-- Reason 2: نتائج مضمونة -->
-            <div class="group bg-white rounded-3xl p-8 shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-purple-100/50 hover:border-purple-300/70 relative overflow-hidden" style="animation-delay: 0.2s;">
+            <div class="group bg-white rounded-3xl p-8 shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-blue-100/50 hover:border-blue-300/70 relative overflow-hidden" style="animation-delay: 0.2s;">
                 <div class="absolute -bottom-20 -left-20 w-40 h-40 bg-violet-200/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
                 
                 <div class="relative z-10">
                     <div class="relative w-20 h-20 mb-6">
-                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-violet-400 to-purple-500 animate-pulse-slow" style="animation-delay: 1s;"></div>
-                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center shadow-lg shadow-violet-300/50 group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-violet-400 to-blue-500 animate-pulse-slow" style="animation-delay: 1s;"></div>
+                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-violet-500 to-blue-600 flex items-center justify-center shadow-lg shadow-violet-300/50 group-hover:scale-110 transition-transform duration-500">
                             <i class="fas fa-chart-line text-white text-3xl"></i>
                         </div>
                         <div class="absolute -top-2 -right-2 w-6 h-6 bg-green-400 rounded-full animate-ping opacity-75" style="animation-delay: 1s;"></div>
@@ -984,13 +1242,13 @@
             </div>
 
             <!-- Reason 3: فريق خبير -->
-            <div class="group bg-white rounded-3xl p-8 shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-purple-100/50 hover:border-purple-300/70 relative overflow-hidden" style="animation-delay: 0.4s;">
+            <div class="group bg-white rounded-3xl p-8 shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-blue-100/50 hover:border-blue-300/70 relative overflow-hidden" style="animation-delay: 0.4s;">
                 <div class="absolute -top-20 -left-20 w-40 h-40 bg-indigo-200/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
                 
                 <div class="relative z-10">
                     <div class="relative w-20 h-20 mb-6">
-                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-indigo-400 to-purple-500 animate-pulse-slow" style="animation-delay: 2s;"></div>
-                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-300/50 group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-indigo-400 to-blue-500 animate-pulse-slow" style="animation-delay: 2s;"></div>
+                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center shadow-lg shadow-indigo-300/50 group-hover:scale-110 transition-transform duration-500">
                             <i class="fas fa-users text-white text-3xl"></i>
                         </div>
                         <div class="absolute -top-2 -right-2 w-6 h-6 bg-blue-400 rounded-full animate-ping opacity-75" style="animation-delay: 2s;"></div>
@@ -1012,15 +1270,15 @@
 
         <!-- Additional Benefits Row -->
         <div class="grid md:grid-cols-4 gap-4 mt-8">
-            <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-5 text-center border border-purple-100/50 hover:border-purple-300/70 transition-all hover:shadow-lg hover:-translate-y-1">
-                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-100 to-purple-200 flex items-center justify-center mx-auto mb-3">
-                    <i class="fas fa-clock text-purple-600 text-xl"></i>
+            <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-5 text-center border border-blue-100/50 hover:border-blue-300/70 transition-all hover:shadow-lg hover:-translate-y-1">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-clock text-blue-600 text-xl"></i>
                 </div>
                 <h4 class="font-bold text-gray-800 text-sm">التزام بالمواعيد</h4>
                 <p class="text-xs text-gray-500 mt-1">نسلم مشاريعك في الوقت المحدد</p>
             </div>
             
-            <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-5 text-center border border-purple-100/50 hover:border-purple-300/70 transition-all hover:shadow-lg hover:-translate-y-1">
+            <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-5 text-center border border-blue-100/50 hover:border-blue-300/70 transition-all hover:shadow-lg hover:-translate-y-1">
                 <div class="w-12 h-12 rounded-full bg-gradient-to-br from-violet-100 to-violet-200 flex items-center justify-center mx-auto mb-3">
                     <i class="fas fa-handshake text-violet-600 text-xl"></i>
                 </div>
@@ -1028,7 +1286,7 @@
                 <p class="text-xs text-gray-500 mt-1">نعمل بشفافية مع عملائنا</p>
             </div>
             
-            <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-5 text-center border border-purple-100/50 hover:border-purple-300/70 transition-all hover:shadow-lg hover:-translate-y-1">
+            <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-5 text-center border border-blue-100/50 hover:border-blue-300/70 transition-all hover:shadow-lg hover:-translate-y-1">
                 <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-100 to-indigo-200 flex items-center justify-center mx-auto mb-3">
                     <i class="fas fa-headset text-indigo-600 text-xl"></i>
                 </div>
@@ -1036,7 +1294,7 @@
                 <p class="text-xs text-gray-500 mt-1">فريق دعم متاح على مدار الساعة</p>
             </div>
             
-            <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-5 text-center border border-purple-100/50 hover:border-purple-300/70 transition-all hover:shadow-lg hover:-translate-y-1">
+            <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-5 text-center border border-blue-100/50 hover:border-blue-300/70 transition-all hover:shadow-lg hover:-translate-y-1">
                 <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center mx-auto mb-3">
                     <i class="fas fa-gem text-pink-600 text-xl"></i>
                 </div>
@@ -1046,31 +1304,31 @@
         </div>
 
         <!-- Stats and Trust Indicators -->
-        <div class="mt-16 bg-gradient-to-r from-purple-50/80 to-violet-50/80 rounded-4xl p-10 md:p-14 border border-purple-100/50 backdrop-blur-sm">
+        <div class="mt-16 bg-gradient-to-r from-blue-50/80 to-violet-50/80 rounded-4xl p-10 md:p-14 border border-blue-100/50 backdrop-blur-sm">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
                 <div>
-                    <div class="text-4xl md:text-5xl font-black text-purple-600 flex items-center justify-center gap-1">
+                    <div class="text-4xl md:text-5xl font-black text-blue-600 flex items-center justify-center gap-1">
                         250+
                         <span class="text-sm font-normal text-gray-500">حملة</span>
                     </div>
                     <p class="text-sm text-gray-500 mt-1">حملة إعلانية ناجحة</p>
                 </div>
                 <div>
-                    <div class="text-4xl md:text-5xl font-black text-purple-600 flex items-center justify-center gap-1">
+                    <div class="text-4xl md:text-5xl font-black text-blue-600 flex items-center justify-center gap-1">
                         120+
                         <span class="text-sm font-normal text-gray-500">عميل</span>
                     </div>
                     <p class="text-sm text-gray-500 mt-1">عميل راضٍ ومستمر</p>
                 </div>
                 <div>
-                    <div class="text-4xl md:text-5xl font-black text-purple-600 flex items-center justify-center gap-1">
+                    <div class="text-4xl md:text-5xl font-black text-blue-600 flex items-center justify-center gap-1">
                         15+
                         <span class="text-sm font-normal text-gray-500">جائزة</span>
                     </div>
                     <p class="text-sm text-gray-500 mt-1">جائزة في التسويق</p>
                 </div>
                 <div>
-                    <div class="text-4xl md:text-5xl font-black text-purple-600 flex items-center justify-center gap-1">
+                    <div class="text-4xl md:text-5xl font-black text-blue-600 flex items-center justify-center gap-1">
                         98%
                         <span class="text-sm font-normal text-gray-500">رضا</span>
                     </div>
@@ -1081,9 +1339,9 @@
 
         <!-- Final CTA -->
         <div class="text-center mt-16">
-            <div class="inline-flex flex-wrap items-center gap-4 bg-white/80 backdrop-blur-sm px-8 py-5 rounded-full shadow-lg border border-purple-100">
+            <div class="inline-flex flex-wrap items-center gap-4 bg-white/80 backdrop-blur-sm px-8 py-5 rounded-full shadow-lg border border-blue-100">
                 <span class="text-gray-700 font-medium text-lg">جاهز للانطلاق مع الفشني؟</span>
-                <a href="#contact" class="group bg-gradient-to-r from-purple-600 to-violet-600 text-white px-8 py-3 rounded-full font-bold hover:shadow-xl transition-all hover:scale-105 flex items-center gap-2">
+                <a href="#contact" class="group bg-gradient-to-r from-blue-600 to-violet-600 text-white px-8 py-3 rounded-full font-bold hover:shadow-xl transition-all hover:scale-105 flex items-center gap-2">
                     <i class="fas fa-rocket group-hover:animate-bounce"></i>
                     ابدأ الآن
                     <i class="fas fa-arrow-left group-hover:translate-x-1 transition"></i>
@@ -1097,11 +1355,11 @@
 <!-- ===== SERVICES - Enhanced Creative Section ===== -->
 <section id="services" class="py-20 px-6 max-w-7xl mx-auto relative overflow-hidden">
     <!-- Background decorative elements -->
-    <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-200/20 rounded-full blur-3xl"></div>
+    <div class="absolute -top-40 -right-40 w-80 h-80 bg-blue-200/20 rounded-full blur-3xl"></div>
     <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-violet-200/20 rounded-full blur-3xl"></div>
 
     <div class="text-center mb-16 relative">
-        <span class="text-purple-600 font-semibold bg-purple-100/80 backdrop-blur-sm px-5 py-2 rounded-full text-sm inline-flex items-center gap-2 shadow-sm">
+        <span class="text-blue-600 font-semibold bg-blue-100/80 backdrop-blur-sm px-5 py-2 rounded-full text-sm inline-flex items-center gap-2 shadow-sm">
             <i class="fas fa-crown"></i>خدماتنا الإبداعية
         </span>
         <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mt-5">
@@ -1114,23 +1372,23 @@
 
     <div class="grid md:grid-cols-3 gap-8 relative">
         <!-- Service 1: دعايا إبداعية -->
-        <div class="group bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-purple-100/50 hover:border-purple-300/70">
-            <div class="relative overflow-hidden h-64 bg-gradient-to-br from-purple-100 to-violet-200">
+        <div class="group bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-blue-100/50 hover:border-blue-300/70">
+            <div class="relative overflow-hidden h-64 bg-gradient-to-br from-blue-100 to-violet-200">
                 <!-- Animated Image -->
                 <div class="absolute inset-0 flex items-center justify-center">
                     <div class="relative w-40 h-40">
                         <!-- Floating elements -->
                         <div class="absolute inset-0 animate-pulse-slow">
-                            <div class="w-full h-full rounded-full bg-gradient-to-br from-purple-400 to-violet-500 opacity-20 blur-2xl"></div>
+                            <div class="w-full h-full rounded-full bg-gradient-to-br from-blue-400 to-violet-500 opacity-20 blur-2xl"></div>
                         </div>
                         <!-- Main icon with animation -->
                         <div class="absolute inset-0 flex items-center justify-center animate-float">
-                            <div class="w-32 h-32 rounded-2xl bg-gradient-to-br from-purple-500 to-violet-600 flex items-center justify-center shadow-2xl shadow-purple-300/50 group-hover:scale-110 transition-transform duration-500">
+                            <div class="w-32 h-32 rounded-2xl bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center shadow-2xl shadow-blue-300/50 group-hover:scale-110 transition-transform duration-500">
                                 <i class="fas fa-ad text-6xl text-white"></i>
                             </div>
                         </div>
                         <!-- Orbiting particles -->
-                        <div class="absolute -top-4 -right-4 w-8 h-8 bg-purple-300 rounded-full animate-orbital" style="animation-delay: 0s;"></div>
+                        <div class="absolute -top-4 -right-4 w-8 h-8 bg-blue-300 rounded-full animate-orbital" style="animation-delay: 0s;"></div>
                         <div class="absolute -bottom-4 -left-4 w-6 h-6 bg-violet-300 rounded-full animate-orbital" style="animation-delay: 1.5s;"></div>
                         <div class="absolute top-1/2 -left-6 w-4 h-4 bg-pink-300 rounded-full animate-orbital" style="animation-delay: 3s;"></div>
                         <div class="absolute top-1/2 -right-6 w-5 h-5 bg-indigo-300 rounded-full animate-orbital" style="animation-delay: 4.5s;"></div>
@@ -1139,43 +1397,43 @@
                 <!-- Overlay gradient -->
                 <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent opacity-60"></div>
                 <!-- Decorative shapes -->
-                <div class="absolute top-0 right-0 w-32 h-32 bg-purple-300/20 rounded-full blur-2xl animate-pulse"></div>
+                <div class="absolute top-0 right-0 w-32 h-32 bg-blue-300/20 rounded-full blur-2xl animate-pulse"></div>
                 <div class="absolute bottom-0 left-0 w-40 h-40 bg-violet-300/20 rounded-full blur-2xl animate-pulse" style="animation-delay: 1s;"></div>
             </div>
             <div class="p-8">
                 <h4 class="text-2xl font-bold text-gray-800 mb-3 flex items-center gap-2">
-                    <span class="w-2 h-2 bg-purple-500 rounded-full inline-block"></span>
+                    <span class="w-2 h-2 bg-blue-500 rounded-full inline-block"></span>
                     دعايا إبداعية
                 </h4>
                 <p class="text-gray-500 leading-relaxed">تصميم حملات دعائية بصرية وكتابية تأسر الانتباه، تزيد الوعي بعلامتك وتخلق تفاعل حقيقي.</p>
-                <a href="#" class="inline-flex items-center gap-2 mt-5 text-purple-600 font-semibold hover:text-purple-800 transition-colors group-hover:gap-3 transition-all">
+                <a href="#" class="inline-flex items-center gap-2 mt-5 text-blue-600 font-semibold hover:text-blue-800 transition-colors group-hover:gap-3 transition-all">
                     اكتشف المزيد <i class="fas fa-arrow-left"></i>
                 </a>
             </div>
         </div>
 
         <!-- Service 2: تسويق رقمي -->
-        <div class="group bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-purple-100/50 hover:border-purple-300/70">
-            <div class="relative overflow-hidden h-64 bg-gradient-to-br from-fuchsia-100 to-purple-200">
+        <div class="group bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-blue-100/50 hover:border-blue-300/70">
+            <div class="relative overflow-hidden h-64 bg-gradient-to-br from-fuchsia-100 to-blue-200">
                 <div class="absolute inset-0 flex items-center justify-center">
                     <div class="relative w-40 h-40">
                         <div class="absolute inset-0 animate-pulse-slow">
-                            <div class="w-full h-full rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-500 opacity-20 blur-2xl"></div>
+                            <div class="w-full h-full rounded-full bg-gradient-to-br from-fuchsia-400 to-blue-500 opacity-20 blur-2xl"></div>
                         </div>
                         <div class="absolute inset-0 flex items-center justify-center animate-float" style="animation-delay: 0.5s;">
-                            <div class="w-32 h-32 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-purple-600 flex items-center justify-center shadow-2xl shadow-fuchsia-300/50 group-hover:scale-110 transition-transform duration-500">
+                            <div class="w-32 h-32 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-blue-600 flex items-center justify-center shadow-2xl shadow-fuchsia-300/50 group-hover:scale-110 transition-transform duration-500">
                                 <i class="fas fa-bullseye text-6xl text-white"></i>
                             </div>
                         </div>
                         <div class="absolute -top-4 -right-4 w-8 h-8 bg-fuchsia-300 rounded-full animate-orbital" style="animation-delay: 1s;"></div>
-                        <div class="absolute -bottom-4 -left-4 w-6 h-6 bg-purple-300 rounded-full animate-orbital" style="animation-delay: 2.5s;"></div>
+                        <div class="absolute -bottom-4 -left-4 w-6 h-6 bg-blue-300 rounded-full animate-orbital" style="animation-delay: 2.5s;"></div>
                         <div class="absolute top-1/2 -left-6 w-4 h-4 bg-pink-300 rounded-full animate-orbital" style="animation-delay: 4s;"></div>
                         <div class="absolute top-1/2 -right-6 w-5 h-5 bg-indigo-300 rounded-full animate-orbital" style="animation-delay: 5.5s;"></div>
                     </div>
                 </div>
                 <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent opacity-60"></div>
                 <div class="absolute top-0 right-0 w-32 h-32 bg-fuchsia-300/20 rounded-full blur-2xl animate-pulse" style="animation-delay: 0.5s;"></div>
-                <div class="absolute bottom-0 left-0 w-40 h-40 bg-purple-300/20 rounded-full blur-2xl animate-pulse" style="animation-delay: 1.5s;"></div>
+                <div class="absolute bottom-0 left-0 w-40 h-40 bg-blue-300/20 rounded-full blur-2xl animate-pulse" style="animation-delay: 1.5s;"></div>
             </div>
             <div class="p-8">
                 <h4 class="text-2xl font-bold text-gray-800 mb-3 flex items-center gap-2">
@@ -1183,34 +1441,34 @@
                     تسويق رقمي
                 </h4>
                 <p class="text-gray-500 leading-relaxed">استراتيجيات تسويق عبر وسائل التواصل، إعلانات مدفوعة، تحسين محركات البحث، وتحليل البيانات لتحقيق أهدافك.</p>
-                <a href="#" class="inline-flex items-center gap-2 mt-5 text-purple-600 font-semibold hover:text-purple-800 transition-colors group-hover:gap-3 transition-all">
+                <a href="#" class="inline-flex items-center gap-2 mt-5 text-blue-600 font-semibold hover:text-blue-800 transition-colors group-hover:gap-3 transition-all">
                     اكتشف المزيد <i class="fas fa-arrow-left"></i>
                 </a>
             </div>
         </div>
 
         <!-- Service 3: تصميم وبراندنج -->
-        <div class="group bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-purple-100/50 hover:border-purple-300/70">
-            <div class="relative overflow-hidden h-64 bg-gradient-to-br from-indigo-100 to-purple-200">
+        <div class="group bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-blue-100/50 hover:border-blue-300/70">
+            <div class="relative overflow-hidden h-64 bg-gradient-to-br from-indigo-100 to-blue-200">
                 <div class="absolute inset-0 flex items-center justify-center">
                     <div class="relative w-40 h-40">
                         <div class="absolute inset-0 animate-pulse-slow">
-                            <div class="w-full h-full rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 opacity-20 blur-2xl"></div>
+                            <div class="w-full h-full rounded-full bg-gradient-to-br from-indigo-400 to-blue-500 opacity-20 blur-2xl"></div>
                         </div>
                         <div class="absolute inset-0 flex items-center justify-center animate-float" style="animation-delay: 1s;">
-                            <div class="w-32 h-32 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-2xl shadow-indigo-300/50 group-hover:scale-110 transition-transform duration-500">
+                            <div class="w-32 h-32 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center shadow-2xl shadow-indigo-300/50 group-hover:scale-110 transition-transform duration-500">
                                 <i class="fas fa-pencil-ruler text-6xl text-white"></i>
                             </div>
                         </div>
                         <div class="absolute -top-4 -right-4 w-8 h-8 bg-indigo-300 rounded-full animate-orbital" style="animation-delay: 0.7s;"></div>
-                        <div class="absolute -bottom-4 -left-4 w-6 h-6 bg-purple-300 rounded-full animate-orbital" style="animation-delay: 2.2s;"></div>
+                        <div class="absolute -bottom-4 -left-4 w-6 h-6 bg-blue-300 rounded-full animate-orbital" style="animation-delay: 2.2s;"></div>
                         <div class="absolute top-1/2 -left-6 w-4 h-4 bg-blue-300 rounded-full animate-orbital" style="animation-delay: 3.7s;"></div>
                         <div class="absolute top-1/2 -right-6 w-5 h-5 bg-violet-300 rounded-full animate-orbital" style="animation-delay: 5.2s;"></div>
                     </div>
                 </div>
                 <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent opacity-60"></div>
                 <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-300/20 rounded-full blur-2xl animate-pulse" style="animation-delay: 1.5s;"></div>
-                <div class="absolute bottom-0 left-0 w-40 h-40 bg-purple-300/20 rounded-full blur-2xl animate-pulse" style="animation-delay: 2s;"></div>
+                <div class="absolute bottom-0 left-0 w-40 h-40 bg-blue-300/20 rounded-full blur-2xl animate-pulse" style="animation-delay: 2s;"></div>
             </div>
             <div class="p-8">
                 <h4 class="text-2xl font-bold text-gray-800 mb-3 flex items-center gap-2">
@@ -1218,7 +1476,7 @@
                     تصميم وبراندنج
                 </h4>
                 <p class="text-gray-500 leading-relaxed">هوية بصرية متكاملة، شعارات، محتوى جرافيكي، وفيديو يعكس شخصية علامتك التجارية ويجذب الجمهور.</p>
-                <a href="#" class="inline-flex items-center gap-2 mt-5 text-purple-600 font-semibold hover:text-purple-800 transition-colors group-hover:gap-3 transition-all">
+                <a href="#" class="inline-flex items-center gap-2 mt-5 text-blue-600 font-semibold hover:text-blue-800 transition-colors group-hover:gap-3 transition-all">
                     اكتشف المزيد <i class="fas fa-arrow-left"></i>
                 </a>
             </div>
@@ -1227,9 +1485,9 @@
 
     <!-- Decorative bottom element -->
     <div class="relative mt-16 text-center">
-        <div class="inline-flex items-center gap-3 bg-white/80 backdrop-blur-sm px-6 py-3 rounded-full shadow-md border border-purple-100">
+        <div class="inline-flex items-center gap-3 bg-white/80 backdrop-blur-sm px-6 py-3 rounded-full shadow-md border border-blue-100">
             <span class="text-sm text-gray-600">هل أنت مستعد لإطلاق العنان لإبداعك؟</span>
-            <a href="#contact" class="bg-purple-600 text-white px-6 py-2 rounded-full text-sm font-semibold hover:bg-purple-700 transition shadow-md hover:shadow-lg">
+            <a href="#contact" class="bg-blue-600 text-white px-6 py-2 rounded-full text-sm font-semibold hover:bg-blue-700 transition shadow-md hover:shadow-lg">
                 تواصل معنا الآن
             </a>
         </div>
@@ -1268,15 +1526,15 @@
 }
 </style>
 <!-- ===== PORTFOLIO - Filterable Gallery with Lightbox ===== -->
-<section id="portfolio" class="py-24 px-6 relative overflow-hidden bg-gradient-to-b from-white via-purple-50/20 to-white">
+<section id="portfolio" class="py-24 px-6 relative overflow-hidden bg-gradient-to-b from-white via-blue-50/20 to-white">
     <!-- Decorative Background Elements -->
-    <div class="absolute top-0 right-0 w-96 h-96 bg-purple-200/20 rounded-full blur-3xl"></div>
+    <div class="absolute top-0 right-0 w-96 h-96 bg-blue-200/20 rounded-full blur-3xl"></div>
     <div class="absolute bottom-0 left-0 w-96 h-96 bg-violet-200/20 rounded-full blur-3xl"></div>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-purple-100/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-blue-100/10 rounded-full blur-3xl"></div>
 
     <!-- Section Header -->
     <div class="text-center mb-16 relative z-10">
-        <span class="text-purple-600 font-semibold bg-purple-100/80 backdrop-blur-sm px-5 py-2 rounded-full text-sm inline-flex items-center gap-2 shadow-sm">
+        <span class="text-blue-600 font-semibold bg-blue-100/80 backdrop-blur-sm px-5 py-2 rounded-full text-sm inline-flex items-center gap-2 shadow-sm">
             <i class="fas fa-briefcase"></i>أعمالنا
         </span>
         <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mt-5">
@@ -1290,31 +1548,31 @@
     <!-- Service Filter Navigation -->
     <div class="max-w-7xl mx-auto relative z-10">
         <div class="flex flex-wrap justify-center gap-3 mb-12" id="filter-buttons">
-            <button class="filter-btn active px-6 py-3 rounded-full bg-gradient-to-r from-purple-600 to-violet-600 text-white font-semibold shadow-lg hover:shadow-xl transition-all hover:scale-105" data-filter="all">
+            <button class="filter-btn active px-6 py-3 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 text-white font-semibold shadow-lg hover:shadow-xl transition-all hover:scale-105" data-filter="all">
                 <i class="fas fa-th-large ml-2"></i>جميع الخدمات
             </button>
-            <button class="filter-btn px-6 py-3 rounded-full bg-white border-2 border-purple-200 text-gray-700 font-semibold hover:border-purple-400 hover:bg-purple-50 transition-all" data-filter="digital">
+            <button class="filter-btn px-6 py-3 rounded-full bg-white border-2 border-blue-200 text-gray-700 font-semibold hover:border-blue-400 hover:bg-blue-50 transition-all" data-filter="digital">
                 <i class="fas fa-chart-line ml-2"></i>التسويق الرقمي
             </button>
-            <button class="filter-btn px-6 py-3 rounded-full bg-white border-2 border-purple-200 text-gray-700 font-semibold hover:border-purple-400 hover:bg-purple-50 transition-all" data-filter="social">
+            <button class="filter-btn px-6 py-3 rounded-full bg-white border-2 border-blue-200 text-gray-700 font-semibold hover:border-blue-400 hover:bg-blue-50 transition-all" data-filter="social">
                 <i class="fas fa-share-alt ml-2"></i>السوشيال ميديا
             </button>
-            <button class="filter-btn px-6 py-3 rounded-full bg-white border-2 border-purple-200 text-gray-700 font-semibold hover:border-purple-400 hover:bg-purple-50 transition-all" data-filter="branding">
+            <button class="filter-btn px-6 py-3 rounded-full bg-white border-2 border-blue-200 text-gray-700 font-semibold hover:border-blue-400 hover:bg-blue-50 transition-all" data-filter="branding">
                 <i class="fas fa-palette ml-2"></i>الهوية البصرية
             </button>
-            <button class="filter-btn px-6 py-3 rounded-full bg-white border-2 border-purple-200 text-gray-700 font-semibold hover:border-purple-400 hover:bg-purple-50 transition-all" data-filter="ads">
+            <button class="filter-btn px-6 py-3 rounded-full bg-white border-2 border-blue-200 text-gray-700 font-semibold hover:border-blue-400 hover:bg-blue-50 transition-all" data-filter="ads">
                 <i class="fas fa-bullhorn ml-2"></i>الحملات الإعلانية
             </button>
-            <button class="filter-btn px-6 py-3 rounded-full bg-white border-2 border-purple-200 text-gray-700 font-semibold hover:border-purple-400 hover:bg-purple-50 transition-all" data-filter="seo">
+            <button class="filter-btn px-6 py-3 rounded-full bg-white border-2 border-blue-200 text-gray-700 font-semibold hover:border-blue-400 hover:bg-blue-50 transition-all" data-filter="seo">
                 <i class="fas fa-search ml-2"></i>تحسين محركات البحث
             </button>
-            <button class="filter-btn px-6 py-3 rounded-full bg-white border-2 border-purple-200 text-gray-700 font-semibold hover:border-purple-400 hover:bg-purple-50 transition-all" data-filter="content">
+            <button class="filter-btn px-6 py-3 rounded-full bg-white border-2 border-blue-200 text-gray-700 font-semibold hover:border-blue-400 hover:bg-blue-50 transition-all" data-filter="content">
                 <i class="fas fa-pen-fancy ml-2"></i>صناعة المحتوى
             </button>
-            <button class="filter-btn px-6 py-3 rounded-full bg-white border-2 border-purple-200 text-gray-700 font-semibold hover:border-purple-400 hover:bg-purple-50 transition-all" data-filter="web">
+            <button class="filter-btn px-6 py-3 rounded-full bg-white border-2 border-blue-200 text-gray-700 font-semibold hover:border-blue-400 hover:bg-blue-50 transition-all" data-filter="web">
                 <i class="fas fa-code ml-2"></i>تصميم المواقع
             </button>
-            <button class="filter-btn px-6 py-3 rounded-full bg-white border-2 border-purple-200 text-gray-700 font-semibold hover:border-purple-400 hover:bg-purple-50 transition-all" data-filter="motion">
+            <button class="filter-btn px-6 py-3 rounded-full bg-white border-2 border-blue-200 text-gray-700 font-semibold hover:border-blue-400 hover:bg-blue-50 transition-all" data-filter="motion">
                 <i class="fas fa-film ml-2"></i>الموشن جرافيك
             </button>
         </div>
@@ -1341,10 +1599,10 @@
             </button>
             
             <!-- Navigation Buttons -->
-            <button onclick="prevImage()" class="absolute top-1/2 left-4 -translate-y-1/2 z-20 w-12 h-12 bg-white/90 backdrop-blur-sm rounded-full shadow-lg hover:bg-white transition flex items-center justify-center text-gray-700 hover:text-purple-600 text-xl">
+            <button onclick="prevImage()" class="absolute top-1/2 left-4 -translate-y-1/2 z-20 w-12 h-12 bg-white/90 backdrop-blur-sm rounded-full shadow-lg hover:bg-white transition flex items-center justify-center text-gray-700 hover:text-blue-600 text-xl">
                 <i class="fas fa-chevron-right"></i>
             </button>
-            <button onclick="nextImage()" class="absolute top-1/2 right-4 -translate-y-1/2 z-20 w-12 h-12 bg-white/90 backdrop-blur-sm rounded-full shadow-lg hover:bg-white transition flex items-center justify-center text-gray-700 hover:text-purple-600 text-xl">
+            <button onclick="nextImage()" class="absolute top-1/2 right-4 -translate-y-1/2 z-20 w-12 h-12 bg-white/90 backdrop-blur-sm rounded-full shadow-lg hover:bg-white transition flex items-center justify-center text-gray-700 hover:text-blue-600 text-xl">
                 <i class="fas fa-chevron-left"></i>
             </button>
 
@@ -1362,9 +1620,9 @@
 
     <!-- Bottom CTA -->
     <div class="relative mt-16 text-center z-10">
-        <div class="inline-flex items-center gap-3 bg-white/80 backdrop-blur-sm px-8 py-4 rounded-full shadow-lg border border-purple-100">
+        <div class="inline-flex items-center gap-3 bg-white/80 backdrop-blur-sm px-8 py-4 rounded-full shadow-lg border border-blue-100">
             <span class="text-gray-700 font-medium">هل لديك مشروع تريد تنفيذه؟</span>
-            <a href="#contact" class="bg-gradient-to-r from-purple-600 to-violet-600 text-white px-6 py-2 rounded-full text-sm font-semibold hover:shadow-xl transition-all hover:scale-105">
+            <a href="#contact" class="bg-gradient-to-r from-blue-600 to-violet-600 text-white px-6 py-2 rounded-full text-sm font-semibold hover:shadow-xl transition-all hover:scale-105">
                 <i class="fas fa-comment ml-2"></i>تحدث مع خبرائنا
             </a>
         </div>
@@ -1501,7 +1759,7 @@
 
             items.forEach((item, index) => {
                 const div = document.createElement('div');
-                div.className = 'group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-purple-100/50 hover:border-purple-300/70 cursor-pointer';
+                div.className = 'group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-blue-100/50 hover:border-blue-300/70 cursor-pointer';
                 
                 div.innerHTML = `
                     <div class="relative overflow-hidden h-56">
@@ -1512,7 +1770,7 @@
                                 <p class="text-sm text-white/80">${item.serviceName || ''}</p>
                             </div>
                         </div>
-                        <div class="absolute top-3 right-3 bg-purple-600/90 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="absolute top-3 right-3 bg-blue-600/90 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                             <i class="fas fa-expand ml-1"></i>معاينة
                         </div>
                     </div>
@@ -1534,11 +1792,11 @@
         filterButtons.forEach(btn => {
             btn.addEventListener('click', function() {
                 filterButtons.forEach(b => {
-                    b.classList.remove('active', 'bg-gradient-to-r', 'from-purple-600', 'to-violet-600', 'text-white');
-                    b.classList.add('bg-white', 'border-2', 'border-purple-200', 'text-gray-700');
+                    b.classList.remove('active', 'bg-gradient-to-r', 'from-blue-600', 'to-violet-600', 'text-white');
+                    b.classList.add('bg-white', 'border-2', 'border-blue-200', 'text-gray-700');
                 });
-                this.classList.add('active', 'bg-gradient-to-r', 'from-purple-600', 'to-violet-600', 'text-white');
-                this.classList.remove('bg-white', 'border-2', 'border-purple-200', 'text-gray-700');
+                this.classList.add('active', 'bg-gradient-to-r', 'from-blue-600', 'to-violet-600', 'text-white');
+                this.classList.remove('bg-white', 'border-2', 'border-blue-200', 'text-gray-700');
                 
                 currentFilter = this.dataset.filter;
                 renderPortfolio(currentFilter);
@@ -1630,21 +1888,21 @@
    
 
 <!-- ===== TESTIMONIALS - Creative Section ===== -->
-<section class="py-24 px-6 relative overflow-hidden bg-gradient-to-b from-white via-purple-50/20 to-white">
+<section class="py-24 px-6 relative overflow-hidden bg-gradient-to-b from-white via-blue-50/20 to-white">
     <!-- Decorative Background Elements -->
-    <div class="absolute top-0 right-0 w-96 h-96 bg-purple-200/20 rounded-full blur-3xl"></div>
+    <div class="absolute top-0 right-0 w-96 h-96 bg-blue-200/20 rounded-full blur-3xl"></div>
     <div class="absolute bottom-0 left-0 w-96 h-96 bg-violet-200/20 rounded-full blur-3xl"></div>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-100/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-100/10 rounded-full blur-3xl"></div>
 
     <!-- Floating Decorative Shapes -->
-    <div class="absolute top-20 right-20 w-12 h-12 border-4 border-purple-200/30 rounded-full animate-float-slow hidden lg:block"></div>
+    <div class="absolute top-20 right-20 w-12 h-12 border-4 border-blue-200/30 rounded-full animate-float-slow hidden lg:block"></div>
     <div class="absolute bottom-20 left-20 w-8 h-8 border-4 border-violet-200/30 rounded-full animate-float-slow hidden lg:block" style="animation-delay: 2s;"></div>
-    <div class="absolute top-1/3 left-10 w-6 h-6 bg-purple-300/20 rounded-lg rotate-45 animate-spin-slow hidden lg:block"></div>
+    <div class="absolute top-1/3 left-10 w-6 h-6 bg-blue-300/20 rounded-lg rotate-45 animate-spin-slow hidden lg:block"></div>
 
     <div class="max-w-7xl mx-auto relative z-10">
         <!-- Section Header -->
         <div class="text-center mb-16">
-            <span class="text-purple-600 font-semibold bg-purple-100/80 backdrop-blur-sm px-5 py-2 rounded-full text-sm inline-flex items-center gap-2 shadow-sm animate-float-slow">
+            <span class="text-blue-600 font-semibold bg-blue-100/80 backdrop-blur-sm px-5 py-2 rounded-full text-sm inline-flex items-center gap-2 shadow-sm animate-float-slow">
                 <i class="fas fa-star"></i>آراء عملائنا
             </span>
             <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mt-5">
@@ -1659,13 +1917,13 @@
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             
             <!-- Testimonial 1 -->
-            <div class="group bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-purple-100/50 hover:border-purple-300/70 relative overflow-hidden">
+            <div class="group bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-blue-100/50 hover:border-blue-300/70 relative overflow-hidden">
                 <!-- Decorative gradient -->
-                <div class="absolute -top-20 -right-20 w-40 h-40 bg-purple-200/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+                <div class="absolute -top-20 -right-20 w-40 h-40 bg-blue-200/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
                 
                 <div class="relative z-10">
                     <!-- Quote Icon -->
-                    <div class="text-5xl text-purple-300/30 mb-4">
+                    <div class="text-5xl text-blue-300/30 mb-4">
                         <i class="fas fa-quote-right"></i>
                     </div>
                     
@@ -1685,7 +1943,7 @@
                     
                     <!-- Client Info -->
                     <div class="flex items-center gap-4">
-                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-purple-400 to-violet-500 flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-purple-300/30">
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-blue-400 to-violet-500 flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-blue-300/30">
                             س
                         </div>
                         <div>
@@ -1697,11 +1955,11 @@
             </div>
 
             <!-- Testimonial 2 -->
-            <div class="group bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-purple-100/50 hover:border-purple-300/70 relative overflow-hidden" style="animation-delay: 0.2s;">
+            <div class="group bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-blue-100/50 hover:border-blue-300/70 relative overflow-hidden" style="animation-delay: 0.2s;">
                 <div class="absolute -bottom-20 -left-20 w-40 h-40 bg-violet-200/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
                 
                 <div class="relative z-10">
-                    <div class="text-5xl text-purple-300/30 mb-4">
+                    <div class="text-5xl text-blue-300/30 mb-4">
                         <i class="fas fa-quote-right"></i>
                     </div>
                     
@@ -1718,7 +1976,7 @@
                     </p>
                     
                     <div class="flex items-center gap-4">
-                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-indigo-300/30">
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-indigo-400 to-blue-500 flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-indigo-300/30">
                             أ
                         </div>
                         <div>
@@ -1730,11 +1988,11 @@
             </div>
 
             <!-- Testimonial 3 -->
-            <div class="group bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-purple-100/50 hover:border-purple-300/70 relative overflow-hidden" style="animation-delay: 0.4s;">
+            <div class="group bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-blue-100/50 hover:border-blue-300/70 relative overflow-hidden" style="animation-delay: 0.4s;">
                 <div class="absolute -top-20 -left-20 w-40 h-40 bg-pink-200/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
                 
                 <div class="relative z-10">
-                    <div class="text-5xl text-purple-300/30 mb-4">
+                    <div class="text-5xl text-blue-300/30 mb-4">
                         <i class="fas fa-quote-right"></i>
                     </div>
                     
@@ -1751,7 +2009,7 @@
                     </p>
                     
                     <div class="flex items-center gap-4">
-                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-pink-400 to-purple-500 flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-pink-300/30">
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-pink-400 to-blue-500 flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-pink-300/30">
                             ل
                         </div>
                         <div>
@@ -1768,11 +2026,11 @@
         <div class="grid md:grid-cols-2 gap-6 mt-6">
             
             <!-- Testimonial 4 -->
-            <div class="group bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-purple-100/50 hover:border-purple-300/70 relative overflow-hidden">
+            <div class="group bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-blue-100/50 hover:border-blue-300/70 relative overflow-hidden">
                 <div class="absolute -bottom-20 -right-20 w-40 h-40 bg-blue-200/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
                 
                 <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center gap-6">
-                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white text-3xl font-bold shadow-lg shadow-blue-300/30 flex-shrink-0">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-blue-400 to-blue-500 flex items-center justify-center text-white text-3xl font-bold shadow-lg shadow-blue-300/30 flex-shrink-0">
                         م
                     </div>
                     <div>
@@ -1795,11 +2053,11 @@
             </div>
 
             <!-- Testimonial 5 -->
-            <div class="group bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-purple-100/50 hover:border-purple-300/70 relative overflow-hidden">
+            <div class="group bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-blue-100/50 hover:border-blue-300/70 relative overflow-hidden">
                 <div class="absolute -top-20 -right-20 w-40 h-40 bg-green-200/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
                 
                 <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center gap-6">
-                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-green-400 to-purple-500 flex items-center justify-center text-white text-3xl font-bold shadow-lg shadow-green-300/30 flex-shrink-0">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-green-400 to-blue-500 flex items-center justify-center text-white text-3xl font-bold shadow-lg shadow-green-300/30 flex-shrink-0">
                         ن
                     </div>
                     <div>
@@ -1824,10 +2082,10 @@
         </div>
 
         <!-- Video/Audio Testimonial Highlight -->
-        <div class="mt-10 bg-gradient-to-r from-purple-600/10 to-violet-600/10 rounded-3xl p-8 md:p-12 border border-purple-200/50 backdrop-blur-sm">
+        <div class="mt-10 bg-gradient-to-r from-blue-600/10 to-violet-600/10 rounded-3xl p-8 md:p-12 border border-blue-200/50 backdrop-blur-sm">
             <div class="flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="flex items-center gap-4">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center shadow-lg animate-pulse">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-violet-500 flex items-center justify-center shadow-lg animate-pulse">
                         <i class="fas fa-play text-white text-2xl"></i>
                     </div>
                     <div>
@@ -1835,7 +2093,7 @@
                         <p class="text-gray-500 text-sm">فيديوهات قصيرة لعملاء يشاركون تجاربهم مع الفشني</p>
                     </div>
                 </div>
-                <a href="#" class="group bg-gradient-to-r from-purple-600 to-violet-600 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all hover:scale-105 flex items-center gap-2">
+                <a href="#" class="group bg-gradient-to-r from-blue-600 to-violet-600 text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all hover:scale-105 flex items-center gap-2">
                     <i class="fas fa-play-circle group-hover:animate-pulse"></i>
                     مشاهدة الفيديوهات
                     <i class="fas fa-arrow-left group-hover:translate-x-1 transition"></i>
@@ -1845,7 +2103,7 @@
 
         <!-- Trust Indicators -->
         <div class="mt-12 flex flex-wrap justify-center gap-8">
-            <div class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-6 py-3 rounded-full shadow-sm border border-purple-100">
+            <div class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-6 py-3 rounded-full shadow-sm border border-blue-100">
                 <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
                     <i class="fas fa-smile"></i>
                 </div>
@@ -1854,7 +2112,7 @@
                     <div class="text-xs text-gray-500">رضا العملاء</div>
                 </div>
             </div>
-            <div class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-6 py-3 rounded-full shadow-sm border border-purple-100">
+            <div class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-6 py-3 rounded-full shadow-sm border border-blue-100">
                 <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
                     <i class="fas fa-star"></i>
                 </div>
@@ -1863,8 +2121,8 @@
                     <div class="text-xs text-gray-500">متوسط التقييم</div>
                 </div>
             </div>
-            <div class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-6 py-3 rounded-full shadow-sm border border-purple-100">
-                <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600">
+            <div class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-6 py-3 rounded-full shadow-sm border border-blue-100">
+                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
                     <i class="fas fa-users"></i>
                 </div>
                 <div>
@@ -1876,9 +2134,9 @@
 
         <!-- Bottom CTA -->
         <div class="text-center mt-16">
-            <div class="inline-flex flex-wrap items-center gap-4 bg-white/80 backdrop-blur-sm px-8 py-5 rounded-full shadow-lg border border-purple-100">
+            <div class="inline-flex flex-wrap items-center gap-4 bg-white/80 backdrop-blur-sm px-8 py-5 rounded-full shadow-lg border border-blue-100">
                 <span class="text-gray-700 font-medium text-lg">انضم إلى عملائنا السعداء</span>
-                <a href="#contact" class="group bg-gradient-to-r from-purple-600 to-violet-600 text-white px-8 py-3 rounded-full font-bold hover:shadow-xl transition-all hover:scale-105 flex items-center gap-2">
+                <a href="#contact" class="group bg-gradient-to-r from-blue-600 to-violet-600 text-white px-8 py-3 rounded-full font-bold hover:shadow-xl transition-all hover:scale-105 flex items-center gap-2">
                     <i class="fas fa-heart group-hover:animate-pulse"></i>
                     ابدأ معنا الآن
                     <i class="fas fa-arrow-left group-hover:translate-x-1 transition"></i>
@@ -1923,45 +2181,244 @@
 
     <!-- ===== CONTACT / CTA ===== -->
     <section id="contact" class="py-16 px-6 max-w-4xl mx-auto text-center">
-        <div class="bg-white rounded-3xl shadow-2xl p-10 md:p-14 border border-purple-100/40">
-            <span class="text-purple-600 bg-purple-100 px-4 py-1.5 rounded-full text-sm font-semibold"><i class="fas fa-handshake ml-2"></i>تواصل معنا</span>
+        <div class="bg-white rounded-3xl shadow-2xl p-10 md:p-14 border border-blue-100/40">
+            <span class="text-blue-600 bg-blue-100 px-4 py-1.5 rounded-full text-sm font-semibold"><i class="fas fa-handshake ml-2"></i>تواصل معنا</span>
             <h3 class="text-3xl font-bold text-gray-800 mt-5">هيا نصنع <span class="text-gradient">الإبداع</span> معًا</h3>
             <p class="text-gray-500 mt-3 max-w-lg mx-auto">احجز استشارة مجانية، أو أرسل لنا فكرة مشروعك وسنرد عليك خلال 24 ساعة.</p>
             <form class="mt-8 flex flex-col sm:flex-row gap-4 max-w-2xl mx-auto" onsubmit="event.preventDefault(); alert('شكراً! سنتواصل معك قريباً 💜');">
-                <input type="email" placeholder="بريدك الإلكتروني" required class="flex-1 px-6 py-3.5 rounded-full border border-gray-300 focus:border-purple-400 focus:ring-2 focus:ring-purple-200 outline-none transition">
-                <button type="submit" class="bg-purple-600 text-white px-8 py-3.5 rounded-full shadow-lg hover:bg-purple-700 transition btn-glow font-bold flex items-center justify-center gap-2"><i class="fas fa-paper-plane"></i>أرسل</button>
+                <input type="email" placeholder="بريدك الإلكتروني" required class="flex-1 px-6 py-3.5 rounded-full border border-gray-300 focus:border-blue-400 focus:ring-2 focus:ring-blue-200 outline-none transition">
+                <button type="submit" class="bg-blue-600 text-white px-8 py-3.5 rounded-full shadow-lg hover:bg-blue-700 transition btn-glow font-bold flex items-center justify-center gap-2"><i class="fas fa-paper-plane"></i>أرسل</button>
             </form>
             <div class="flex flex-wrap justify-center gap-6 mt-8 text-sm text-gray-500">
-                <span><i class="fas fa-phone-alt text-purple-400 ml-2"></i>+966 55 123 4567</span>
-                <span><i class="fas fa-envelope text-purple-400 ml-2"></i>info@alfashni.com</span>
-                <span><i class="fas fa-map-marker-alt text-purple-400 ml-2"></i>الرياض، المملكة العربية السعودية</span>
+                <span><i class="fas fa-phone-alt text-blue-400 ml-2"></i>+966 55 123 4567</span>
+                <span><i class="fas fa-envelope text-blue-400 ml-2"></i>info@alfashni.com</span>
+                <span><i class="fas fa-map-marker-alt text-blue-400 ml-2"></i>الرياض، المملكة العربية السعودية</span>
             </div>
         </div>
     </section>
 
-    <!-- ===== FOOTER ===== -->
-    <footer class="bg-gray-900 text-gray-300 py-8 px-6 mt-6">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-2">
-                <span class="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-l from-violet-300 to-purple-400">الفشني</span>
-                <span class="text-xs bg-purple-800/60 text-purple-200 px-3 py-1 rounded-full">© 2026</span>
+<!-- ===== FOOTER - Creative & Detailed ===== -->
+<footer class="relative bg-gradient-to-b from-gray-900 to-gray-950 text-gray-300 overflow-hidden">
+    <!-- Decorative Background Elements -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-blue-600/5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-violet-600/5 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-500/5 rounded-full blur-3xl"></div>
+    
+   
+
+    <div class="max-w-7xl mx-auto px-6 py-16 relative z-10">
+        <!-- Main Footer Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+            
+            <!-- Column 1: Brand Info -->
+            <div class="space-y-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-32 h-22 rounded-2xl bg-white flex items-center justify-center shadow-lg shadow-blue-500/30">
+                        <img src="./img/logo.png" alt="" class="p-2">
+                    </div>
+                    <!-- <span class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-l from-violet-300 to-blue-400">الفشني</span> -->
+                </div>
+                <p class="text-gray-400 leading-relaxed text-sm max-w-xs">
+                    وكالة دعايا وتسويق إلكتروني مبتكرة، نصنع لك حضوراً رقمياً استثنائياً ونساعد علامتك التجارية على التألق.
+                </p>
+                <div class="flex items-center gap-3">
+                    <span class="text-xs bg-blue-900/50 text-blue-300 px-3 py-1.5 rounded-full border border-blue-700/30 flex items-center gap-1.5">
+                        <i class="fas fa-shield-alt text-blue-400"></i>
+                        وكالة معتمدة
+                    </span>
+                    <span class="text-xs bg-green-900/50 text-green-300 px-3 py-1.5 rounded-full border border-green-700/30 flex items-center gap-1.5">
+                        <i class="fas fa-check-circle text-green-400"></i>
+                        120+ عميل
+                    </span>
+                </div>
             </div>
-            <div class="flex gap-6 text-sm">
-                <a href="#" class="hover:text-white transition">سياسة الخصوصية</a>
-                <a href="#" class="hover:text-white transition">الشروط والأحكام</a>
-                <a href="#" class="hover:text-white transition">الأسئلة الشائعة</a>
+
+            <!-- Column 2: Quick Links -->
+            <div>
+                <h4 class="text-white font-bold text-lg mb-5 relative inline-block">
+                    روابط سريعة
+                    <span class="absolute -bottom-2 right-0 w-10 h-0.5 bg-gradient-to-l from-blue-500 to-violet-500 rounded-full"></span>
+                </h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-all duration-300 hover:translate-x-1 inline-flex items-center gap-2 text-sm group"><i class="fas fa-chevron-left text-[10px] text-blue-400 group-hover:translate-x-1 transition"></i>الرئيسية</a></li>
+                    <li><a href="#services" class="text-gray-400 hover:text-white transition-all duration-300 hover:translate-x-1 inline-flex items-center gap-2 text-sm group"><i class="fas fa-chevron-left text-[10px] text-blue-400 group-hover:translate-x-1 transition"></i>الخدمات</a></li>
+                    <li><a href="#portfolio" class="text-gray-400 hover:text-white transition-all duration-300 hover:translate-x-1 inline-flex items-center gap-2 text-sm group"><i class="fas fa-chevron-left text-[10px] text-blue-400 group-hover:translate-x-1 transition"></i>أعمالنا</a></li>
+                    <li><a href="#about" class="text-gray-400 hover:text-white transition-all duration-300 hover:translate-x-1 inline-flex items-center gap-2 text-sm group"><i class="fas fa-chevron-left text-[10px] text-blue-400 group-hover:translate-x-1 transition"></i>من نحن</a></li>
+                    <li><a href="#contact" class="text-gray-400 hover:text-white transition-all duration-300 hover:translate-x-1 inline-flex items-center gap-2 text-sm group"><i class="fas fa-chevron-left text-[10px] text-blue-400 group-hover:translate-x-1 transition"></i>تواصل معنا</a></li>
+                </ul>
             </div>
-            <div class="flex gap-4 text-lg">
-                <a href="#" class="hover:text-purple-300 transition"><i class="fab fa-instagram"></i></a>
-                <a href="#" class="hover:text-purple-300 transition"><i class="fab fa-x-twitter"></i></a>
-                <a href="#" class="hover:text-purple-300 transition"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#" class="hover:text-purple-300 transition"><i class="fab fa-youtube"></i></a>
+
+            <!-- Column 3: Services Links -->
+            <div>
+                <h4 class="text-white font-bold text-lg mb-5 relative inline-block">
+                    خدماتنا
+                    <span class="absolute -bottom-2 right-0 w-10 h-0.5 bg-gradient-to-l from-blue-500 to-violet-500 rounded-full"></span>
+                </h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-all duration-300 hover:translate-x-1 inline-flex items-center gap-2 text-sm group"><i class="fas fa-chevron-left text-[10px] text-blue-400 group-hover:translate-x-1 transition"></i>التسويق الرقمي</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-all duration-300 hover:translate-x-1 inline-flex items-center gap-2 text-sm group"><i class="fas fa-chevron-left text-[10px] text-blue-400 group-hover:translate-x-1 transition"></i>إدارة السوشيال ميديا</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-all duration-300 hover:translate-x-1 inline-flex items-center gap-2 text-sm group"><i class="fas fa-chevron-left text-[10px] text-blue-400 group-hover:translate-x-1 transition"></i>تصميم الهوية البصرية</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-all duration-300 hover:translate-x-1 inline-flex items-center gap-2 text-sm group"><i class="fas fa-chevron-left text-[10px] text-blue-400 group-hover:translate-x-1 transition"></i>الحملات الإعلانية</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-all duration-300 hover:translate-x-1 inline-flex items-center gap-2 text-sm group"><i class="fas fa-chevron-left text-[10px] text-blue-400 group-hover:translate-x-1 transition"></i>تحسين محركات البحث SEO</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition-all duration-300 hover:translate-x-1 inline-flex items-center gap-2 text-sm group"><i class="fas fa-chevron-left text-[10px] text-blue-400 group-hover:translate-x-1 transition"></i>صناعة المحتوى</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Contact Info & Newsletter -->
+            <div>
+                <h4 class="text-white font-bold text-lg mb-5 relative inline-block">
+                    تواصل معنا
+                    <span class="absolute -bottom-2 right-0 w-10 h-0.5 bg-gradient-to-l from-blue-500 to-violet-500 rounded-full"></span>
+                </h4>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3 text-sm">
+                        <i class="fas fa-map-marker-alt text-blue-400 mt-1 w-5"></i>
+                        <span class="text-gray-400">الرياض، المملكة العربية السعودية</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-sm">
+                        <i class="fas fa-phone-alt text-blue-400 w-5"></i>
+                        <a href="tel:+966551234567" class="text-gray-400 hover:text-white transition">+966 55 123 4567</a>
+                    </li>
+                    <li class="flex items-center gap-3 text-sm">
+                        <i class="fas fa-envelope text-blue-400 w-5"></i>
+                        <a href="mailto:info@alfashni.com" class="text-gray-400 hover:text-white transition">info@alfashni.com</a>
+                    </li>
+                    <li class="flex items-center gap-3 text-sm">
+                        <i class="fas fa-clock text-blue-400 w-5"></i>
+                        <span class="text-gray-400">الأحد - الخميس: 9:00 ص - 6:00 م</span>
+                    </li>
+                </ul>
+                
+                <!-- Social Media -->
+                <div class="mt-6">
+                    <h5 class="text-white font-semibold text-sm mb-3">تابعنا على</h5>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800/50 hover:bg-blue-600/30 border border-gray-700 hover:border-blue-500 flex items-center justify-center text-gray-400 hover:text-white transition-all duration-300 hover:scale-110">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800/50 hover:bg-blue-600/30 border border-gray-700 hover:border-blue-500 flex items-center justify-center text-gray-400 hover:text-white transition-all duration-300 hover:scale-110">
+                            <i class="fab fa-x-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800/50 hover:bg-blue-600/30 border border-gray-700 hover:border-blue-500 flex items-center justify-center text-gray-400 hover:text-white transition-all duration-300 hover:scale-110">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800/50 hover:bg-blue-600/30 border border-gray-700 hover:border-blue-500 flex items-center justify-center text-gray-400 hover:text-white transition-all duration-300 hover:scale-110">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800/50 hover:bg-blue-600/30 border border-gray-700 hover:border-blue-500 flex items-center justify-center text-gray-400 hover:text-white transition-all duration-300 hover:scale-110">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="text-center text-xs text-gray-500 mt-6 border-t border-gray-800 pt-4">
-            <i class="fas fa-heart text-purple-400 ml-1"></i> صُنع بإبداع من فريق الفشني — دعايا و تسويق إلكتروني
+
+        <!-- Newsletter Section -->
+        <div class="mt-12 pt-8 border-t border-gray-800/60">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-blue-900/40 flex items-center justify-center border border-blue-700/30">
+                        <i class="fas fa-envelope-open-text text-blue-400 text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold">اشترك في نشرتنا البريدية</h4>
+                        <p class="text-gray-400 text-sm">احصل على أحدث العروض والنصائح التسويقية</p>
+                    </div>
+                </div>
+                <form class="flex flex-col sm:flex-row gap-3 w-full md:w-auto" onsubmit="event.preventDefault(); alert('شكراً لك! سيتم إضافتك إلى القائمة البريدية 💜');">
+                    <input type="email" placeholder="بريدك الإلكتروني" required class="px-5 py-3 rounded-full bg-gray-800/50 border border-gray-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 text-white placeholder-gray-500 w-full sm:w-64 transition">
+                    <button type="submit" class="bg-gradient-to-r from-blue-600 to-violet-600 text-white px-6 py-3 rounded-full font-semibold hover:shadow-xl transition-all hover:scale-105 flex items-center justify-center gap-2 whitespace-nowrap">
+                        <i class="fas fa-paper-plane"></i>
+                        اشتراك
+                    </button>
+                </form>
+            </div>
         </div>
-    </footer>
+
+        <!-- Bottom Bar -->
+        <div class="mt-10 pt-6 border-t border-gray-800/60 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4 flex-wrap justify-center">
+                <span class="text-sm text-gray-400">
+                    <i class="fas fa-copyright ml-1"></i> 2026 الفشني. جميع الحقوق محفوظة
+                </span>
+                <span class="text-gray-600 hidden md:inline">|</span>
+                <div class="flex gap-4 text-xs">
+                    <a href="#" class="text-gray-400 hover:text-white transition">سياسة الخصوصية</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">الشروط والأحكام</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">الأسئلة الشائعة</a>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-gray-500">
+                <i class="fas fa-code text-blue-400"></i>
+                <span>صُنع بإبداع من فريق</span>
+                <span class="text-blue-400 font-semibold">الفشني</span>
+                <i class="fas fa-heart text-red-500 animate-pulse ml-1"></i>
+            </div>
+        </div>
+
+        <!-- Back to Top Button -->
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-gradient-to-br from-blue-600 to-violet-600 text-white shadow-lg hover:shadow-xl transition-all hover:scale-110 flex items-center justify-center group">
+            <i class="fas fa-arrow-up group-hover:-translate-y-1 transition-transform"></i>
+        </button>
+    </div>
+</footer>
+
+<!-- Scroll to Top Button Visibility Script -->
+<script>
+    // Show/hide back to top button
+    const backToTopBtn = document.querySelector('.fixed.bottom-6.right-6');
+    if (backToTopBtn) {
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 400) {
+                backToTopBtn.style.display = 'flex';
+                backToTopBtn.style.opacity = '1';
+            } else {
+                backToTopBtn.style.opacity = '0';
+                setTimeout(() => {
+                    if (window.scrollY <= 400) {
+                        backToTopBtn.style.display = 'none';
+                    }
+                }, 300);
+            }
+        });
+        // Initially hide
+        backToTopBtn.style.display = 'none';
+        backToTopBtn.style.opacity = '0';
+        backToTopBtn.style.transition = 'opacity 0.3s ease';
+    }
+</script>
+
+<style>
+    /* Footer animations */
+    footer a {
+        position: relative;
+    }
+    
+    /* Pulse animation for heart */
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+    }
+    
+    .animate-pulse {
+        animation: pulse 1.5s ease-in-out infinite;
+    }
+    
+    /* Smooth hover transitions */
+    footer .grid a {
+        transition: all 0.3s ease;
+    }
+    
+    /* Back to top button */
+    .fixed.bottom-6.right-6 {
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3);
+    }
+    
+    .fixed.bottom-6.right-6:hover {
+        box-shadow: 0 12px 35px rgba(124, 58, 237, 0.5);
+    }
+</style>
 
     <!-- ===== JavaScript (إضافة تفاعل بسيط) ===== -->
     <script>
