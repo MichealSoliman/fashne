@@ -1,0 +1,254 @@
+<script>
+    // Portfolio Data
+    const portfolioData = {
+        digital: {
+            name: 'التسويق الرقمي',
+            icon: 'fa-chart-line',
+            projects: [
+                { title: 'حملة إعلانات جوجل - شركة تقنية', image: 'https://picsum.photos/seed/digital1/600/400' },
+                { title: 'استراتيجية تسويق - متجر إلكتروني', image: 'https://picsum.photos/seed/digital2/600/400' },
+                { title: 'حملة إعلانات فيسبوك - علامة تجارية', image: 'https://picsum.photos/seed/digital3/600/400' },
+                { title: 'تحليل بيانات - منصة تعليمية', image: 'https://picsum.photos/seed/digital4/600/400' },
+            ]
+        },
+        social: {
+            name: 'إدارة السوشيال ميديا',
+            icon: 'fa-share-alt',
+            projects: [
+                { title: 'إدارة إنستغرام - علامة أزياء', image: 'https://picsum.photos/seed/social1/600/400' },
+                { title: 'حملة تيك توك - منتج جديد', image: 'https://picsum.photos/seed/social2/600/400' },
+                { title: 'إدارة فيسبوك - مطعم', image: 'https://picsum.photos/seed/social3/600/400' },
+                { title: 'استراتيجية محتوى - منصة رقمية', image: 'https://picsum.photos/seed/social4/600/400' },
+            ]
+        },
+        branding: {
+            name: 'تصميم الهوية البصرية',
+            icon: 'fa-palette',
+            projects: [
+                { title: 'هوية بصرية - شركة استشارات', image: 'https://picsum.photos/seed/brand1/600/400' },
+                { title: 'تصميم شعار - علامة تجارية', image: 'https://picsum.photos/seed/brand2/600/400' },
+                { title: 'دليل هوية - منصة تعليمية', image: 'https://picsum.photos/seed/brand3/600/400' },
+                { title: 'هوية متكاملة - مقهى', image: 'https://picsum.photos/seed/brand4/600/400' },
+            ]
+        },
+        ads: {
+            name: 'الحملات الإعلانية',
+            icon: 'fa-bullhorn',
+            projects: [
+                { title: 'حملة إعلانية تلفزيونية', image: 'https://picsum.photos/seed/ads1/600/400' },
+                { title: 'حملة رقمية - منتج جديد', image: 'https://picsum.photos/seed/ads2/600/400' },
+                { title: 'إعلان مطبوع - مجلة', image: 'https://picsum.photos/seed/ads3/600/400' },
+                { title: 'حملة فيديو - يوتيوب', image: 'https://picsum.photos/seed/ads4/600/400' },
+            ]
+        },
+        seo: {
+            name: 'تحسين محركات البحث',
+            icon: 'fa-search',
+            projects: [
+                { title: 'تحسين SEO - موقع تجاري', image: 'https://picsum.photos/seed/seo1/600/400' },
+                { title: 'استراتيجية كلمات مفتاحية', image: 'https://picsum.photos/seed/seo2/600/400' },
+                { title: 'تحليل المنافسين - مشروع', image: 'https://picsum.photos/seed/seo3/600/400' },
+                { title: 'تحسين سرعة الموقع', image: 'https://picsum.photos/seed/seo4/600/400' },
+            ]
+        },
+        content: {
+            name: 'صناعة المحتوى',
+            icon: 'fa-pen-fancy',
+            projects: [
+                { title: 'محتوى تسويقي - مدونة', image: 'https://picsum.photos/seed/content1/600/400' },
+                { title: 'إنفوجرافيك - شركة تقنية', image: 'https://picsum.photos/seed/content2/600/400' },
+                { title: 'فيديو تعليمي - يوتيوب', image: 'https://picsum.photos/seed/content3/600/400' },
+                { title: 'بودكاست - علامة تجارية', image: 'https://picsum.photos/seed/content4/600/400' },
+            ]
+        },
+        web: {
+            name: 'تصميم المواقع والمتاجر',
+            icon: 'fa-code',
+            projects: [
+                { title: 'متجر إلكتروني - أزياء', image: 'https://picsum.photos/seed/web1/600/400' },
+                { title: 'موقع شركة - خدمات', image: 'https://picsum.photos/seed/web2/600/400' },
+                { title: 'منصة تعليمية - أكاديمية', image: 'https://picsum.photos/seed/web3/600/400' },
+                { title: 'موقع شخصي - مصمم', image: 'https://picsum.photos/seed/web4/600/400' },
+            ]
+        },
+        motion: {
+            name: 'الموشن جرافيك',
+            icon: 'fa-film',
+            projects: [
+                { title: 'فيديو موشن - إعلان', image: 'https://picsum.photos/seed/motion1/600/400' },
+                { title: 'رسوم متحركة - تعليمية', image: 'https://picsum.photos/seed/motion2/600/400' },
+                { title: 'موشن جرافيك - عرض تقديمي', image: 'https://picsum.photos/seed/motion3/600/400' },
+                { title: 'فيديو توضيحي - منتج', image: 'https://picsum.photos/seed/motion4/600/400' },
+            ]
+        }
+    };
+
+    // Combine all projects for "all" filter
+    const allProjects = [];
+    Object.keys(portfolioData).forEach(key => {
+        portfolioData[key].projects.forEach(project => {
+            allProjects.push({
+                ...project,
+                service: key,
+                serviceName: portfolioData[key].name
+            });
+        });
+    });
+
+    let currentImages = [];
+    let currentIndex = 0;
+    let currentFilter = 'all';
+
+    // Render Portfolio Items
+    function renderPortfolio(filter = 'all') {
+        const grid = document.getElementById('portfolio-grid');
+        const noResults = document.getElementById('no-results');
+        
+        if (!grid) return;
+        
+        grid.innerHTML = '';
+        
+        let items = [];
+        if (filter === 'all') {
+            items = allProjects;
+        } else if (portfolioData[filter]) {
+            items = portfolioData[filter].projects.map(project => ({
+                ...project,
+                service: filter,
+                serviceName: portfolioData[filter].name
+            }));
+        }
+
+        if (items.length === 0) {
+            if (noResults) noResults.classList.remove('hidden');
+            return;
+        }
+        if (noResults) noResults.classList.add('hidden');
+
+        items.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'group bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-purple-100/50 hover:border-purple-300/70 cursor-pointer';
+            
+            div.innerHTML = `
+                <div class="relative overflow-hidden h-56">
+                    <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4">
+                        <div class="text-white">
+                            <h4 class="font-bold text-lg">${item.title}</h4>
+                            <p class="text-sm text-white/80">${item.serviceName || ''}</p>
+                        </div>
+                    </div>
+                    <div class="absolute top-3 right-3 bg-purple-600/90 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <i class="fas fa-expand ml-1"></i>معاينة
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h4 class="font-bold text-gray-800 text-sm">${item.title}</h4>
+                    <p class="text-xs text-gray-500 mt-1">${item.serviceName || ''}</p>
+                </div>
+            `;
+            
+            div.addEventListener('click', () => openLightbox(items, index));
+            grid.appendChild(div);
+        });
+    }
+
+    // Filter Buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('active', 'bg-gradient-to-r', 'from-purple-600', 'to-violet-600', 'text-white');
+                b.classList.add('bg-white', 'border-2', 'border-purple-200', 'text-gray-700');
+            });
+            this.classList.add('active', 'bg-gradient-to-r', 'from-purple-600', 'to-violet-600', 'text-white');
+            this.classList.remove('bg-white', 'border-2', 'border-purple-200', 'text-gray-700');
+            
+            currentFilter = this.dataset.filter;
+            renderPortfolio(currentFilter);
+        });
+    });
+
+    // Lightbox Functions
+    function openLightbox(images, index) {
+        currentImages = images;
+        currentIndex = index;
+        const lightbox = document.getElementById('lightbox');
+        const img = document.getElementById('lightbox-img');
+        const counter = document.getElementById('image-counter');
+        
+        if (!lightbox || !img || !counter) return;
+        
+        img.src = images[index].image;
+        img.alt = images[index].title;
+        counter.textContent = `${index + 1} / ${images.length}`;
+        
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        if (prevBtn) prevBtn.style.display = images.length > 1 ? 'flex' : 'none';
+        if (nextBtn) nextBtn.style.display = images.length > 1 ? 'flex' : 'none';
+    }
+
+    function closeLightbox(event) {
+        if (!event) return;
+        if (event.target === event.currentTarget || event.target.closest('.fa-times') || event.target.closest('button')) {
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox) {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+                document.body.style.overflow = 'auto';
+            }
+        }
+    }
+
+    function nextImage(event) {
+        if (event) event.stopPropagation();
+        if (currentImages.length === 0) return;
+        currentIndex = (currentIndex + 1) % currentImages.length;
+        updateLightboxImage();
+    }
+
+    function prevImage(event) {
+        if (event) event.stopPropagation();
+        if (currentImages.length === 0) return;
+        currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+        updateLightboxImage();
+    }
+
+    function updateLightboxImage() {
+        const img = document.getElementById('lightbox-img');
+        const counter = document.getElementById('image-counter');
+        if (img && counter && currentImages[currentIndex]) {
+            img.src = currentImages[currentIndex].image;
+            img.alt = currentImages[currentIndex].title;
+            counter.textContent = `${currentIndex + 1} / ${currentImages.length}`;
+        }
+    }
+
+    // Keyboard Navigation
+    document.addEventListener('keydown', function(e) {
+        const lightbox = document.getElementById('lightbox');
+        if (lightbox && lightbox.classList.contains('flex')) {
+            if (e.key === 'ArrowRight') prevImage(e);
+            else if (e.key === 'ArrowLeft') nextImage(e);
+            else if (e.key === 'Escape') closeLightbox(e);
+        }
+    });
+
+    // Initialize Portfolio when DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+        renderPortfolio('all');
+    });
+
+    // Fallback: if DOM already loaded
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() {
+            renderPortfolio('all');
+        });
+    } else {
+        renderPortfolio('all');
+    }
+</script>
